@@ -8,6 +8,7 @@ window.CV = {
   ubicacion: 'Chile · disponible para cambio de residencia',
   enlaces: {
     linkedin: 'https://www.linkedin.com/in/pauvalenzuelas',
+    github: 'https://github.com/PaulinaValenzuelaS',
     correo: 'paulina.valenzuela.silva@gmail.com',
     cv: 'docs/CV_Paulina_Valenzuela_Silva.pdf',
     // Al subir a GitHub, pon aquí la URL del repositorio (ej. https://github.com/usuario/portafolio).

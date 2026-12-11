@@ -55,6 +55,7 @@ function renderCabecera() {
   $('resumen').textContent = CV.resumen;
   $('enlace-cv').href = CV.enlaces.cv;
   $('enlace-linkedin').href = CV.enlaces.linkedin;
+  $('enlace-github').href = CV.enlaces.github;
   $('enlace-correo').href = `mailto:${CV.enlaces.correo}`;
 
   const desde = Math.min(...CV.experiencia.map(c => aAnio(c.inicio)));
