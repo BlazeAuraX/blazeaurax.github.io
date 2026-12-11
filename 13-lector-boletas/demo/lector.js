@@ -199,6 +199,7 @@ $('muestras').addEventListener('click', async (e) => {
   const boton = e.target.closest('button[data-muestra]');
   if (!boton) return;
   const url = `muestras/${boton.dataset.muestra}.png`;
+  mostrarProgreso('loading tesseract core');
   leer(await (await fetch(url)).blob(), url);
 });
 $('archivo').addEventListener('change', (e) => {
@@ -217,3 +218,4 @@ zona.addEventListener('drop', (e) => {
 });
 
 pintarRegistro();
+window.lectorListo = true;

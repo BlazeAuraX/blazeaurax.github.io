@@ -5,6 +5,8 @@
   font: 15px/1.5 system-ui, sans-serif; background: var(--fondo); color: var(--texto);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.falla { background: var(--malo-f); color: var(--malo); border: 1px solid var(--malo); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
 body { margin: 0; }
 main { width: min(1240px, calc(100% - 32px)); margin: 28px auto 48px; display: grid; gap: 14px; }
 h1 { margin: 0; font-size: 1.9rem; letter-spacing: -.02em; }

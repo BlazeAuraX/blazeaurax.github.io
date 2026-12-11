@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lector de boletas · demo</title>
-  <link rel="stylesheet" href="estilos.css">
-  <script type="module" src="lector.js"></script>
+  <link rel="stylesheet" href="estilos.css?v=2">
+  <script type="module" src="lector.js?v=2"></script>
 </head>
 <body>
   <div class="demo-aviso">
@@ -19,6 +19,8 @@
       <h1>Lector de boletas</h1>
       <p>Saca los datos de una boleta o factura desde una foto, revisa que cuadren y llévalos a Excel.</p>
     </header>
+
+    <p id="falla" class="falla" hidden>No se pudo cargar el lector. Recarga la página con Ctrl + F5. Si la abriste desde un archivo de tu equipo, ábrela desde el portafolio en internet.</p>
 
     <div class="layout">
       <section class="tarjeta" aria-labelledby="t-imagen">
@@ -87,11 +89,17 @@
       <div class="tabla-scroll">
         <table>
           <thead><tr><th>Tipo</th><th>Folio</th><th>Fecha</th><th>Emisor</th><th>RUT</th><th class="num">Neto</th><th class="num">IVA</th><th class="num">Total</th><th></th></tr></thead>
-          <tbody id="registro"></tbody>
+          <tbody id="registro"><tr><td colspan="9" class="vacio">Cargando…</td></tr></tbody>
         </table>
       </div>
     </section>
   </main>
+  <script>
+    // Si el módulo del lector no carga (caché vieja, archivo abierto sin servidor), se avisa.
+    window.addEventListener('load', () => setTimeout(() => {
+      if (!window.lectorListo) document.getElementById('falla').hidden = false;
+    }, 1500));
+  </script>
   <script src="../../sitio/datos.js"></script>
   <script src="../../sitio/aviso-demo.js"></script>
 </body>
