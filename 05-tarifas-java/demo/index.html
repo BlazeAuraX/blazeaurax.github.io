@@ -14,12 +14,40 @@
   </div>
   <main>
     <h1>Tarifas de despacho</h1>
-    <p class="bajada">Edita el archivo de pedidos y procésalo. Primer kilo: $2.500 local, $3.900 regional y $5.900 nacional.
-      Cada kilo adicional o fracción suma $650. Hasta 50 kg. Las líneas con error no detienen el lote: van a rechazados con su motivo.</p>
+    <p class="bajada">Una tienda recibe cada día un archivo con sus pedidos y necesita saber cuánto cobrar por cada despacho.
+      Este programa lee el archivo, calcula el precio de cada pedido y separa las líneas con errores para que alguien las corrija,
+      sin detener el resto del lote.</p>
+
+    <section class="tarjeta" style="margin-bottom:16px">
+      <h2>¿Cómo funciona?</h2>
+      <div class="rejilla" style="margin-bottom:0">
+        <ol style="margin:0;padding-left:20px;line-height:1.7">
+          <li><b>Entrada:</b> cada línea del archivo es un pedido: <code>código;zona;peso en kg</code>.</li>
+          <li><b>Cálculo:</b> el primer kilo cuesta según la zona y cada kilo adicional suma $650.
+            Las fracciones se cobran como kilo completo: 1,001 kg se cobra como 2 kg.</li>
+          <li><b>Salida:</b> los pedidos válidos van a <i>cotizaciones.csv</i> y los que tienen errores
+            (zona desconocida, peso fuera de rango, código repetido) van a <i>rechazados.csv</i> con su motivo.</li>
+        </ol>
+        <div class="tabla"><table>
+          <thead><tr><th>Zona</th><th class="num">Primer kilo</th><th class="num">Kilo adicional</th></tr></thead>
+          <tbody><tr><td>LOCAL</td><td class="num">$2.500</td><td class="num">$650</td></tr>
+            <tr><td>REGIONAL</td><td class="num">$3.900</td><td class="num">$650</td></tr>
+            <tr><td>NACIONAL</td><td class="num">$5.900</td><td class="num">$650</td></tr>
+            <tr><td colspan="3">Peso máximo por pedido: 50 kg.</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
 
     <div class="rejilla">
       <section class="tarjeta">
         <h2>Entrada · pedidos.csv</h2>
+        <form class="fila" id="nuevo" style="margin-bottom:12px">
+          <label>Código<input id="n-codigo" required maxlength="40" placeholder="PED-010" style="width:110px"></label>
+          <label>Zona<select id="n-zona"><option>LOCAL</option><option>REGIONAL</option><option>NACIONAL</option><option value="EXTERIOR">EXTERIOR (no válida)</option></select></label>
+          <label>Peso kg<input id="n-peso" required placeholder="2,5" style="width:80px"></label>
+          <button>Agregar pedido</button>
+        </form>
+        <p style="margin:0 0 8px;font-size:.9rem">O edita el archivo directamente; el resultado se actualiza solo.</p>
         <textarea id="entrada" rows="11" spellcheck="false" aria-label="Contenido del archivo pedidos.csv"></textarea>
         <div class="fila" style="margin-top:10px">
           <button class="primario" id="procesar">Procesar lote</button>
@@ -32,11 +60,11 @@
         <div class="kpis" id="kpis"></div>
         <div class="tarjeta" id="bloque-aprobados" style="margin-bottom:16px">
           <h2>Salida · cotizaciones.csv</h2>
-          <div class="tabla"><table><thead><tr><th>Pedido</th><th>Zona</th><th class="num">Peso kg</th><th class="num">Kilos cobrados</th><th class="num">Precio CLP</th></tr></thead><tbody id="aprobados"></tbody></table></div>
+          <div class="tabla"><table><thead><tr><th>Pedido</th><th>Zona</th><th class="num">Peso kg</th><th class="num">Kilos cobrados</th><th>Cálculo</th><th class="num">Precio CLP</th></tr></thead><tbody id="aprobados"></tbody></table></div>
         </div>
         <div class="tarjeta" id="bloque-rechazados">
           <h2>Salida · rechazados.csv</h2>
-          <div class="tabla"><table><thead><tr><th class="num">Línea</th><th>Motivo</th></tr></thead><tbody id="rechazados"></tbody></table></div>
+          <div class="tabla"><table><thead><tr><th class="num">Línea</th><th>Contenido</th><th>Motivo</th></tr></thead><tbody id="rechazados"></tbody></table></div>
         </div>
       </section>
     </div>
@@ -85,17 +113,18 @@
           const kilos = Math.ceil(p.gramos / 1000);
           aprobados.push({ ...p, kilos, precio: TARIFAS[p.zona] + (kilos - 1) * 650 });
         } catch (error) {
-          rechazados.push({ linea: i + 2, motivo: error.message });
+          rechazados.push({ linea: i + 2, texto: linea, motivo: error.message });
         }
       });
       $('kpis').innerHTML = `<div class="kpi"><span>Cotizados</span><strong>${aprobados.length}</strong></div>
         <div class="kpi"><span>Rechazados</span><strong>${rechazados.length}</strong></div>
         <div class="kpi"><span>Total cotizado</span><strong>${clp(aprobados.reduce((s, p) => s + p.precio, 0))}</strong></div>`;
       $('aprobados').innerHTML = aprobados.map(p => `<tr><td>${esc(p.codigo)}</td><td>${p.zona}</td>
-        <td class="num">${p.texto.replace('.', ',')}</td><td class="num">${p.kilos}</td><td class="num">${clp(p.precio)}</td></tr>`).join('')
-        || '<tr><td colspan="5">Sin pedidos válidos.</td></tr>';
-      $('rechazados').innerHTML = rechazados.map(r => `<tr><td class="num">${r.linea}</td><td><span class="estado malo">✕ ${esc(r.motivo)}</span></td></tr>`).join('')
-        || '<tr><td colspan="2">Sin rechazos.</td></tr>';
+        <td class="num">${p.texto.replace('.', ',')}</td><td class="num">${p.kilos}</td>
+        <td>${clp(TARIFAS[p.zona])}${p.kilos > 1 ? ' + ' + (p.kilos - 1) + ' × $650' : ''}</td><td class="num">${clp(p.precio)}</td></tr>`).join('')
+        || '<tr><td colspan="6">Sin pedidos válidos.</td></tr>';
+      $('rechazados').innerHTML = rechazados.map(r => `<tr><td class="num">${r.linea}</td><td><code>${esc(r.texto)}</code></td><td><span class="estado malo">✕ ${esc(r.motivo)}</span></td></tr>`).join('')
+        || '<tr><td colspan="3">Sin rechazos.</td></tr>';
       if (avisar) marcarActualizado($('estado'), `Lote procesado: ${aprobados.length} cotizados, ${rechazados.length} rechazados`, [$('kpis'), $('bloque-aprobados'), $('bloque-rechazados')]);
     }
 
@@ -109,6 +138,15 @@
     $('entrada').value = EJEMPLO;
     actualizarRestaurar();
     $('procesar').addEventListener('click', () => procesar());
+    // Agrega una línea al archivo con los datos del formulario y procesa el lote.
+    $('nuevo').addEventListener('submit', e => {
+      e.preventDefault();
+      const linea = [$('n-codigo').value.trim(), $('n-zona').value, $('n-peso').value.trim()].join(';');
+      $('entrada').value = $('entrada').value.trimEnd() + '\n' + linea;
+      $('n-codigo').value = ''; $('n-peso').value = '';
+      actualizarRestaurar();
+      procesar();
+    });
     $('ejemplo').addEventListener('click', () => { $('entrada').value = EJEMPLO; actualizarRestaurar(); procesar(); });
     procesar(false);
   </script>
