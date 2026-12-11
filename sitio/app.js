@@ -211,7 +211,7 @@ function renderProyectos() {
     }).join('');
     return `<article class="proyecto-giro${usa ? '' : ' apagado'}${girada ? ' girada' : ''}" aria-label="${escapar(p.titulo)}">
       <div class="proyecto cara frente" ${girada ? 'inert' : ''}>
-        <div class="cabeza"><span class="numero">${numero}</span><span class="tec">${escapar(p.habilidades[0])}</span></div>
+        <div class="cabeza"><span class="numero">${numero}</span><span class="tec">${escapar(p.tecnologia || p.habilidades[0])}</span></div>
         <h3>${escapar(p.titulo)}</h3>
         <p>${escapar(p.texto)}</p>
         <ul class="etiquetas">${p.habilidades.map(h => `<li class="${h === estado.habilidad ? 'activa' : ''}">${escapar(h)}</li>`).join('')}</ul>
