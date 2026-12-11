@@ -164,3 +164,20 @@ test('CSV para Excel: BOM, punto y coma, comillas y crédito fiscal solo en fact
   assert.equal(filas[1], 'factura;18342;2026-11-28;77.218.904-4;"Pacífico; Sur";168200;31958;200158;31958');
   assert.equal(filas[2], 'boleta;4521;2026-12-05;76.543.210-3;Los Aromos;10000;1900;11900;0');
 });
+
+test('corrige con la aritmética montos donde el OCR leyó "$" como un dígito', () => {
+  const doc = extraer('MONTO NETO : 463\nIVA : 589\nTOTAL VENTA : $558\nTOTAL A PAGAR : $560\nEl IVA de esta boleta es 589');
+  assert.deepEqual([doc.neto, doc.iva, doc.total], [469, 89, 558]);
+  assert.deepEqual(doc.ajustes, ['neto', 'iva']);
+  const bien = extraer(BOLETA);
+  assert.deepEqual(bien.ajustes, []);
+  const conError = extraer('TOTAL $ 11.200');
+  assert.deepEqual([conError.total, conError.ajustes], [11200, []]);
+});
+
+test('texto real del OCR de una foto, con letras confundidas en las etiquetas', () => {
+  const texto = 'CONCESIONES COQuIVAd S.A.\nRUT: 76161374-K\n28 AGO 2026 *3:52::3\nNONTO NETO : $469\nIVA . $89\n'
+    + 'TOTAL VENTA * $558\nTOTAL A PAGAR : $560\nEl IVA de esta boleta es $89';
+  const doc = extraer(texto);
+  assert.deepEqual([doc.neto, doc.iva, doc.total, doc.fecha, doc.rut], [469, 89, 558, '2026-08-28', '76.161.374-K']);
+});

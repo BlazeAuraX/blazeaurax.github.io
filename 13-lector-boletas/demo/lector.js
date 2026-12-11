@@ -1,6 +1,6 @@
 // Interfaz del lector de boletas: lee la imagen con Tesseract.js (OCR en el navegador),
 // extrae y valida los datos con src/boletas.js y guarda el registro en localStorage.
-import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js?v=4';
+import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js?v=6';
 
 const TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js';
 const CLAVE = 'demo-boletas-v1';
@@ -33,18 +33,47 @@ function mostrarProgreso(status, avance = 0) {
 }
 
 /**
- * Prepara la imagen para el OCR: la agranda si es chica y la pasa a escala de grises
- * con más contraste, lo que mejora la lectura de fotos.
+ * Prepara la imagen para el OCR: la lleva a un ancho cómodo, la pasa a grises y la deja en
+ * blanco y negro con un umbral local. Cada píxel se compara con el promedio de su zona, así
+ * las sombras y la luz dispareja de una foto no borran el texto ni convierten "$" en números.
  */
-async function preparar(origen) {
+async function preparar(origen, umbral = true) {
   const img = await createImageBitmap(origen);
-  const escala = Math.min(2.5, Math.max(1, 1600 / img.width));
+  const escala = Math.min(2.5, umbral ? 1800 / img.width : Math.max(1, 1600 / img.width));
   const lienzo = document.createElement('canvas');
-  lienzo.width = Math.round(img.width * escala);
-  lienzo.height = Math.round(img.height * escala);
-  const ctx = lienzo.getContext('2d');
-  ctx.filter = 'grayscale(1) contrast(1.4)';
-  ctx.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+  const ancho = lienzo.width = Math.round(img.width * escala);
+  const alto = lienzo.height = Math.round(img.height * escala);
+  const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+  ctx.filter = umbral ? 'grayscale(1)' : 'grayscale(1) contrast(1.4)';
+  ctx.drawImage(img, 0, 0, ancho, alto);
+  if (!umbral) return lienzo;
+  const datos = ctx.getImageData(0, 0, ancho, alto);
+  const p = datos.data;
+  // Imagen integral: permite sacar el promedio de cualquier rectángulo en tiempo constante.
+  const integral = new Float64Array((ancho + 1) * (alto + 1));
+  for (let y = 0; y < alto; y++) {
+    let fila = 0;
+    for (let x = 0; x < ancho; x++) {
+      fila += p[(y * ancho + x) * 4];
+      integral[(y + 1) * (ancho + 1) + x + 1] = integral[y * (ancho + 1) + x + 1] + fila;
+    }
+  }
+  const radio = Math.round(Math.min(ancho, alto) / 16);
+  const gris = Uint8Array.from({ length: ancho * alto }, (_, i) => p[i * 4]);
+  for (let y = 0; y < alto; y++) {
+    const y0 = Math.max(0, y - radio);
+    const y1 = Math.min(alto, y + radio);
+    for (let x = 0; x < ancho; x++) {
+      const x0 = Math.max(0, x - radio);
+      const x1 = Math.min(ancho, x + radio);
+      const suma = integral[y1 * (ancho + 1) + x1] - integral[y0 * (ancho + 1) + x1]
+        - integral[y1 * (ancho + 1) + x0] + integral[y0 * (ancho + 1) + x0];
+      const v = gris[y * ancho + x] < (suma / ((x1 - x0) * (y1 - y0))) * 0.85 ? 0 : 255;
+      const i = (y * ancho + x) * 4;
+      p[i] = p[i + 1] = p[i + 2] = v;
+    }
+  }
+  ctx.putImageData(datos, 0, 0);
   return lienzo;
 }
 
@@ -57,12 +86,27 @@ async function leer(origen, url) {
   mostrarProgreso('loading tesseract core');
   try {
     const ocr = await obtenerLector();
-    const { data } = await ocr.recognize(await preparar(origen));
+    // Primero en blanco y negro (mejor para fotos); si quedan errores, también en grises,
+    // y se usa la lectura con menos problemas.
+    let mejor = null;
+    for (const umbral of [true, false]) {
+      // Con umbral se lee como una columna (modo 4, como una boleta); sin umbral, en modo automático.
+      await ocr.setParameters({ tessedit_pageseg_mode: umbral ? '4' : '3' });
+      const { data } = await ocr.recognize(await preparar(origen, umbral));
+      const doc = extraer(data.text);
+      const errores = validar(doc, { registrados: leerRegistro() }).filter(x => x.nivel === 'error').length
+        + doc.ajustes.length / 2;
+      if (!mejor || errores < mejor.errores) mejor = { data, doc, errores };
+      if (errores === 0) break;
+    }
+    const { data, doc } = mejor;
     $('texto').textContent = data.text;
     $('confianza').textContent = `· confianza ${Math.round(data.confidence)} %`;
     $('detalle-ocr').hidden = false;
-    cargar(extraer(data.text));
-    $('etapa').textContent = '✓ Lectura lista: revisa los datos a la derecha.';
+    cargar(doc);
+    $('etapa').textContent = doc.ajustes.length
+      ? `✓ Lectura lista. Se corrigió ${doc.ajustes.map(k => ({ neto: 'el neto', iva: 'el IVA', total: 'el total' })[k]).join(' y ')} para que neto + IVA = total: compáralo con la imagen.`
+      : '✓ Lectura lista: revisa los datos a la derecha.';
     $('barra').style.width = '100%';
   } catch (error) {
     $('etapa').textContent = '⚠ No se pudo leer la imagen: ' + error.message;

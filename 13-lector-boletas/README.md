@@ -2,8 +2,8 @@
 
 Saca los datos de una boleta o factura chilena desde una foto, revisa que cuadren y los deja listos para Excel. Todo ocurre en el navegador: la imagen no se envía a ningún servidor.
 
-1. **Lectura (OCR):** [Tesseract.js](https://github.com/naptha/tesseract.js) reconoce el texto en español. Antes, la imagen se agranda si es chica y se pasa a escala de grises con más contraste.
-2. **Extracción:** [`src/boletas.js`](src/boletas.js) busca en el texto la razón social, el RUT, el tipo y el folio, la fecha, los productos, el neto, el IVA y el total. Tolera los errores típicos del OCR: una "O" en lugar de un 0, o "N°" leído como "NI".
+1. **Lectura (OCR):** [Tesseract.js](https://github.com/naptha/tesseract.js) reconoce el texto en español. Antes, la imagen pasa a blanco y negro con un **umbral local**: cada píxel se compara con el promedio de su zona, así la luz dispareja de una foto no borra el texto ni convierte el "$" en un número. Si la lectura trae errores, se repite en escala de grises y se usa la mejor.
+2. **Extracción:** [`src/boletas.js`](src/boletas.js) busca en el texto la razón social, el RUT, el tipo y el folio, la fecha, los productos, el neto, el IVA y el total. Tolera los errores típicos del OCR: una "O" en lugar de un 0, "N°" leído como "NI" o fechas con el mes en letras ("28 AGO 2026"). Si el "$" se leyó como un dígito ("$89" → "589"), la aritmética lo corrige: se busca la combinación en que neto + IVA = total con IVA del 19 %, y la app avisa qué montos ajustó.
 3. **Validación:** se revisa que el dígito verificador del RUT sea correcto, que la fecha exista y no sea futura, que los productos sumen el total (o el neto, en facturas), que neto + IVA = total con IVA del 19 % y que el documento no esté ya registrado.
 4. **Revisión humana:** cada campo se puede corregir y las validaciones se recalculan al escribir. Un documento con errores no se puede guardar.
 5. **Registro:** suma el total gastado y el IVA crédito fiscal (solo facturas) y se descarga como CSV para Excel (separador `;` y tildes correctas).

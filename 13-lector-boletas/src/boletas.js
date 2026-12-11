@@ -122,7 +122,7 @@ function partirLinea(linea) {
  * @param {string} texto Texto completo del OCR.
  * @returns {{tipo: string, emisor: string|null, rut: string|null, folio: number|null, fecha: string|null,
  *   items: {cantidad: number, descripcion: string, monto: number}[], neto: number|null, iva: number|null,
- *   total: number|null}}
+ *   total: number|null, ajustes: string[]}} ajustes: montos corregidos con la aritmética.
  */
 export function extraer(texto) {
   const lineas = String(texto ?? '').split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -133,6 +133,9 @@ export function extraer(texto) {
 
   let indiceRut = -1;
   let indiceTotales = -1;
+  const netos = [];
+  const ivas = [];
+  const totales = [];
   lineas.forEach((linea, i) => {
     const marca = etiqueta(linea);
     if (doc.rut === null && /R\.?\s?U\.?\s?T|\d{1,2}[.\s]?\d{3}[.\s]?\d{3}\s*-\s*[\dkK]/i.test(linea)) {
@@ -158,12 +161,12 @@ export function extraer(texto) {
     const { texto: rotulo, monto: valor } = partirLinea(linea);
     const r = etiqueta(rotulo);
     // "El IVA de esta boleta es $89" es la frase que exige la ley en las boletas.
-    if (valor !== null && /^(SUB\s?TOTAL|NETO|MONTO NETO|IVA|I\.V\.A|TOTAL)|IVA DE ESTA/.test(r)) {
+    if (valor !== null && /^(SUB\s?TOTAL|NETO|[A-Z]{4,6} NETO|IVA|I\.V\.A|TOTAL)|IVA DE ESTA/.test(r)) {
       if (indiceTotales < 0) indiceTotales = i;
-      if (/^(NETO|MONTO NETO)/.test(r)) doc.neto = valor;
-      else if (/^(IVA|I\.V\.A)|IVA DE ESTA/.test(r)) doc.iva ??= valor;
-      // Se usa el primer total: "TOTAL A PAGAR" puede venir redondeado para pago en efectivo.
-      else if (/^TOTAL/.test(r)) doc.total ??= valor;
+      if (/^(NETO|[A-Z]{4,6} NETO)/.test(r)) netos.push(valor);
+      else if (/^(IVA|I\.V\.A)|IVA DE ESTA/.test(r)) ivas.push(valor);
+      // Se prefiere el primer total: "TOTAL A PAGAR" puede venir redondeado para pago en efectivo.
+      else if (/^TOTAL/.test(r)) totales.push(valor);
       return;
     }
     // Una línea de producto: cantidad, descripción y monto, antes de los totales.
@@ -177,7 +180,43 @@ export function extraer(texto) {
   const encabezado = lineas.slice(0, indiceRut > 0 ? indiceRut : 3)
     .find(l => /[A-Za-zÁÉÍÓÚÑ]{3}/.test(l) && !/BOLETA|FACTURA|R\.?U\.?T/i.test(etiqueta(l)));
   doc.emisor = encabezado ?? null;
+  doc.neto = netos[0] ?? null;
+  doc.iva = ivas[0] ?? null;
+  doc.total = totales[0] ?? null;
+  doc.ajustes = conciliar(doc, netos, ivas, totales);
   return doc;
+}
+
+/** IVA incluido en un total con IVA. */
+const ivaDelTotal = (total) => total - Math.round(total / (1 + TASA_IVA));
+
+/**
+ * Corrige neto, IVA y total con la aritmética cuando el OCR leyó mal un monto.
+ *
+ * En fotos, el signo "$" suele leerse como un dígito ("$89" → "589"), así que además de cada
+ * monto leído se prueba el mismo monto sin su primer dígito. Se busca la combinación en que el
+ * IVA es el 19 % y neto + IVA = total. Si se cambia algo, se informa para revisarlo con la imagen.
+ *
+ * @returns {string[]} Campos corregidos.
+ */
+function conciliar(doc, netos, ivas, totales) {
+  const original = { neto: doc.neto, iva: doc.iva, total: doc.total };
+  if (doc.neto != null && doc.iva != null && doc.total != null && doc.neto + doc.iva === doc.total) return [];
+  const variantes = (lista) => [...new Set([...lista, ...lista.filter(v => v >= 100).map(v => Number(String(v).slice(1)))])]
+    .filter(v => v > 0);
+  const aplicar = (cambio) => {
+    Object.assign(doc, cambio);
+    return Object.keys(original).filter(k => original[k] !== doc[k]);
+  };
+  for (const total of variantes(totales)) {
+    for (const iva of variantes(ivas)) {
+      if (Math.abs(ivaDelTotal(total) - iva) <= 1) return aplicar({ total, iva, neto: netos.length ? total - iva : doc.neto });
+    }
+    for (const neto of variantes(netos)) {
+      if (Math.abs(Math.round(neto * (1 + TASA_IVA)) - total) <= 1) return aplicar({ total, neto, iva: total - neto });
+    }
+  }
+  return [];
 }
 
 /**
