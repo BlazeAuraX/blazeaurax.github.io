@@ -56,11 +56,21 @@ class MedicamentosController
             ->whereIn('dispensacion_id', $entregas->pluck('id'))
             ->get(['dispensacion_id', 'numero', 'dispensacion_lote.cantidad'])
             ->groupBy('dispensacion_id');
+        $bajas = DB::table('bajas')->join('lotes', 'lotes.id', '=', 'bajas.lote_id')
+            ->where('lotes.medicamento_id', $id)
+            ->orderByDesc('bajas.id')->limit(10)
+            ->get(['bajas.id', 'bajas.lote_id', 'lotes.numero', 'bajas.cantidad', 'bajas.creado_en']);
+        $conBaja = $bajas->pluck('lote_id')->flip();
 
         return response()->json($this->resumen($medicamento, $lotes->where('disponible', '>', 0)->all()) + [
             'lotes' => $lotes->map(fn ($l) => (array) $l + [
-                'estado' => $l->disponible == 0 ? 'agotado' : $this->estadoLote($l->vence, $hoy),
+                'estado' => match (true) {
+                    $l->disponible > 0 => $this->estadoLote($l->vence, $hoy),
+                    $conBaja->has($l->id) => 'dado_de_baja',
+                    default => 'agotado',
+                },
             ])->values(),
+            'bajas' => $bajas,
             'dispensaciones' => $entregas->map(fn ($e) => (array) $e + [
                 'lotes' => $detalle->get($e->id, collect())
                     ->map(fn ($d) => ['numero' => $d->numero, 'cantidad' => $d->cantidad])

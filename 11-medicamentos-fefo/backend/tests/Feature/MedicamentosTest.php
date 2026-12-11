@@ -96,6 +96,12 @@ class MedicamentosTest extends TestCase
         $this->postJson('/api/lotes/1/baja')->assertCreated()->assertJsonPath('disponible', 0);
         $this->postJson('/api/lotes/1/baja')->assertStatus(409);
         $this->assertSame(10, DB::table('bajas')->value('cantidad'));
+        // El lote queda como "dado de baja" y la baja aparece en el historial del medicamento.
+        $this->getJson('/api/medicamentos/1')
+            ->assertJsonPath('lotes.2.numero', 'VENCIDO')
+            ->assertJsonPath('lotes.2.estado', 'dado_de_baja')
+            ->assertJsonPath('bajas.0.numero', 'VENCIDO')
+            ->assertJsonPath('bajas.0.cantidad', 10);
         $this->getJson('/api/medicamentos')->assertJsonPath('0.alertas', ['por_vencer']);
     }
 

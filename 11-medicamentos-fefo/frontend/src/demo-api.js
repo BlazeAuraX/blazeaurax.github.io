@@ -88,7 +88,10 @@ function atender(metodo, ruta, cuerpo) {
       return json({
         ...resumen(medicamento, lotesDe(id)),
         lotes: lotesDe(id).sort((a, b) => (a.disponible === 0) - (b.disponible === 0) || ordenarLotes(a, b))
-          .map(l => ({ ...l, estado: l.disponible === 0 ? 'agotado' : estadoLote(l.vence) })),
+          .map(l => ({ ...l, estado: l.disponible > 0 ? estadoLote(l.vence)
+            : bd.bajas.some(b => b.lote_id === l.id) ? 'dado_de_baja' : 'agotado' })),
+        bajas: bd.bajas.filter(b => lotesDe(id).some(l => l.id === b.lote_id)).sort((a, b) => b.id - a.id).slice(0, 10)
+          .map(b => ({ ...b, numero: bd.lotes.find(l => l.id === b.lote_id).numero })),
         dispensaciones: entregas.map(e => ({ ...e, lotes: bd.detalle.filter(x => x.dispensacion_id === e.id)
           .map(x => ({ numero: bd.lotes.find(l => l.id === x.lote_id).numero, cantidad: x.cantidad })) })),
       });

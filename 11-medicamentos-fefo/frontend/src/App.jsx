@@ -10,6 +10,7 @@ const ESTADO_LOTE = {
   por_vencer: { texto: 'Por vencer', tono: 'alerta' },
   vencido: { texto: 'Vencido', tono: 'malo' },
   agotado: { texto: 'Agotado', tono: 'neutro' },
+  dado_de_baja: { texto: 'Dado de baja', tono: 'neutro' },
 };
 const fecha = (texto) => (texto ? new Date(texto.slice(0, 10) + 'T00:00:00').toLocaleDateString('es-CL') : '—');
 const manana = () => {
@@ -138,6 +139,14 @@ export default function App() {
         {mensajes[zona].tipo === 'error' ? '⚠ ' : ''}{mensajes[zona].texto}</p>
     : null;
 
+  /** Entregas y bajas en una sola lista, de la más reciente a la más antigua. */
+  const historial = useMemo(() => !detalle ? [] : [
+    ...detalle.dispensaciones.map(d => ({ clave: 'd' + d.id, creado_en: d.creado_en, motivo: d.motivo, cantidad: d.cantidad,
+      detalle: d.lotes.map(l => `${l.numero} (${l.cantidad})`).join(', ') })),
+    ...(detalle.bajas ?? []).map(b => ({ clave: 'b' + b.id, creado_en: b.creado_en, baja: true, cantidad: b.cantidad,
+      detalle: 'lote ' + b.numero })),
+  ].sort((x, y) => y.creado_en.localeCompare(x.creado_en) || y.clave.localeCompare(x.clave)).slice(0, 10), [detalle]);
+
   return (
     <main>
       <header>
@@ -252,15 +261,17 @@ export default function App() {
               </form>
             </div>
 
-            <h3>Últimas entregas</h3>
-            {detalle.dispensaciones.length ? (
+            <h3>Historial <small>entregas y bajas, de la más reciente a la más antigua</small></h3>
+            {historial.length ? (
               <ul className="historial">
-                {detalle.dispensaciones.map(d => (
-                  <li key={d.id}><span>{d.motivo}</span><span>{d.cantidad} un. · {d.lotes.map(l => `${l.numero} (${l.cantidad})`).join(', ')}</span>
-                    <small>{new Date(d.creado_en.replace(' ', 'T') + 'Z').toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })}</small></li>
+                {historial.map(m => (
+                  <li key={m.clave} className={m.baja ? 'baja' : ''}>
+                    <span>{m.baja ? <><span className="badge malo">Baja</span> Lote vencido eliminado</> : m.motivo}</span>
+                    <span>{m.cantidad} un. · {m.detalle}</span>
+                    <small>{new Date(m.creado_en.replace(' ', 'T') + 'Z').toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })}</small></li>
                 ))}
               </ul>
-            ) : <p className="vacio">Aún no hay entregas de este medicamento.</p>}
+            ) : <p className="vacio">Aún no hay entregas ni bajas de este medicamento.</p>}
           </section>
         ) : (
           <section className="tarjeta ficha vacia"><p>Elige un medicamento para ver sus lotes, entregar o recibir stock.</p></section>
