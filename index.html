@@ -16,9 +16,9 @@
   <meta property="og:image:alt" content="Tarjeta con el nombre de Paulina Valenzuela, su rol y sus principales tecnologías">
   <meta property="og:locale" content="es_CL">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="sitio/estilos.css?v=20261211b">
-  <script src="sitio/datos.js?v=20261211b" defer></script>
-  <script src="sitio/app.js?v=20261211b" defer></script>
+  <link rel="stylesheet" href="sitio/estilos.css?v=20261211c">
+  <script src="sitio/datos.js?v=20261211c" defer></script>
+  <script src="sitio/app.js?v=20261211c" defer></script>
 </head>
 <body>
   <main class="raiz">
@@ -40,7 +40,8 @@
 
     <section class="kpis" id="kpis" aria-label="Resumen en cifras"></section>
 
-    <section class="tarjeta filtro" aria-labelledby="titulo-filtro">
+    <div class="filtro-flotante" id="filtro-flotante" aria-hidden="true"></div>
+    <section class="tarjeta filtro" id="panel-filtro" aria-labelledby="titulo-filtro">
       <div class="tarjeta-cab">
         <div>
           <h2 id="titulo-filtro">Explora por habilidad</h2>
@@ -66,6 +67,7 @@
     <section aria-labelledby="titulo-proyectos" id="proyectos">
       <h2 id="titulo-proyectos" class="titulo-seccion">Proyectos de este portafolio</h2>
       <p class="intro-proyectos">Cada proyecto parte de un problema típico de negocio y muestra cómo lo resolvería, con datos ficticios. Todos tienen una demo que puedes probar en el navegador. Gira cada tarjeta para ver qué problema resuelve.</p>
+      <p class="resultado-filtro" id="resultado-filtro" role="status" hidden></p>
       <div class="proyectos" id="lista-proyectos"></div>
     </section>
 

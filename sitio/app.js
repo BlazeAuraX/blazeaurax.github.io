@@ -105,7 +105,21 @@ function elegirHabilidad(habilidad) {
   renderLinea();
   renderDetalle();
   renderProyectos();
+  renderFiltroFlotante();
 }
+
+/** Muestra arriba una etiqueta con el filtro activo cuando el panel de habilidades queda fuera de vista. */
+function renderFiltroFlotante() {
+  const etiqueta = $('filtro-flotante');
+  const h = estado.habilidad;
+  const fuera = $('panel-filtro').getBoundingClientRect().bottom < 0;
+  const visible = Boolean(h) && fuera;
+  etiqueta.classList.toggle('visible', visible);
+  etiqueta.setAttribute('aria-hidden', String(!visible));
+  etiqueta.innerHTML = h ? `<span>Filtro: <b>${escapar(h)}</b></span><button type="button" data-quitar ${visible ? '' : 'tabindex="-1"'}>Quitar</button>` : '';
+}
+window.addEventListener('scroll', renderFiltroFlotante, { passive: true });
+$('filtro-flotante').addEventListener('click', e => { if (e.target.closest('[data-quitar]')) elegirHabilidad(estado.habilidad); });
 
 function renderLinea() {
   const contenedor = $('linea');
@@ -181,8 +195,14 @@ function renderCifras() {
  */
 function renderProyectos() {
   const enlaceCodigo = p => CV.enlaces.repo ? CV.enlaces.repo.replace(/\/$/, '') + '/tree/main/' + p.ruta : p.ruta + 'README.md';
+  const h = estado.habilidad;
+  const coinciden = CV.proyectos.filter(p => !h || p.habilidades.includes(h)).length;
+  const aviso = $('resultado-filtro');
+  aviso.hidden = !h;
+  aviso.innerHTML = h ? `<span><b>${escapar(h)}</b>: ${coinciden} de ${CV.proyectos.length} proyectos</span><button type="button" data-ver-todos>Ver todos</button>` : '';
   $('lista-proyectos').innerHTML = CV.proyectos.map((p, n) => {
-    const usa = !estado.habilidad || p.habilidades.includes(estado.habilidad);
+    const usa = !h || p.habilidades.includes(h);
+    if (!usa) return '';
     const girada = estado.girados.has(n);
     const numero = String(n + 1).padStart(2, '0');
     const filas = (p.detalle || []).map(linea => {
@@ -277,3 +297,5 @@ addEventListener('resize', () => {
   clearTimeout(espera);
   espera = setTimeout(() => { renderLinea(); renderFormacion(); }, 150);
 });
+
+$('resultado-filtro').addEventListener('click', e => { if (e.target.closest('[data-ver-todos]')) elegirHabilidad(estado.habilidad); });

@@ -73,7 +73,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
 .titulo-seccion { margin: 10px 0 10px; font-size: 18px; }
 
 /* Filtro de habilidades */
-.filtro { position: sticky; top: 8px; z-index: 5; }
+.filtro { scroll-margin-top: 16px; }
 .grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .grupo > span { font-size: 12px; color: var(--text-secondary); width: 96px; }
 .chip {
@@ -146,7 +146,19 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
 .proyecto dl { margin: 0; display: grid; gap: 2px; font-size: 13.5px; flex: 1; }
 .proyecto dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--acento-texto); margin-top: 6px; }
 .proyecto dd { margin: 0; color: var(--text-primary); }
-.intro-proyectos { margin: -4px 0 14px; color: var(--text-secondary); font-size: 14px; max-width: 75ch; }
+.intro-proyectos { margin: -4px 0 14px; color: var(--text-secondary); font-size: 15px; }
+.resultado-filtro { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px;
+  background: var(--wash); border-radius: 10px; font-size: 14px; }
+.resultado-filtro[hidden] { display: none; }
+.resultado-filtro button, .filtro-flotante button { font: inherit; font-weight: 600; color: var(--acento-texto); background: none; border: 0; cursor: pointer; padding: 0; }
+/* Etiqueta que recuerda el filtro activo cuando el panel de habilidades ya no se ve. */
+.filtro-flotante { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -150%); z-index: 20;
+  display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px;
+  background: var(--text-primary); color: var(--surface-1); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease; }
+.filtro-flotante.visible { transform: translate(-50%, 0); }
+.filtro-flotante button { color: var(--surface-1); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .filtro-flotante { transition: none; } }
 .etiquetas { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .etiquetas li { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--page); border: 1px solid var(--border); color: var(--text-secondary); }
 .etiquetas li.activa { background: var(--text-primary); color: var(--surface-1); border-color: transparent; }
