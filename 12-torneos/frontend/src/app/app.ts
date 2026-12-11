@@ -5,6 +5,10 @@ import { Llaves, ResultadoPartido } from './llaves';
 import { DetalleTorneo, EstadoTorneo, Torneo } from './modelos';
 
 type Zona = 'general' | 'crear' | 'inscribir' | 'llaves';
+type Orden = 'estado' | 'nombre' | 'recientes' | 'inscritos';
+
+/** Orden de los estados cuando se ordena por estado: primero lo que requiere acción. */
+const PRIORIDAD: Record<EstadoTorneo, number> = { en_curso: 0, inscripcion: 1, finalizado: 2 };
 
 /**
  * Pantalla principal: lista de torneos, creación, inscripción y cuadro de resultados.
@@ -32,6 +36,48 @@ export class App implements OnInit {
     en_curso: { texto: 'En curso', tono: 'alerta' },
     finalizado: { texto: 'Finalizado', tono: 'bueno' },
   };
+
+  // Filtros de la lista de torneos.
+  protected readonly busqueda = signal('');
+  protected readonly estadoFiltro = signal<EstadoTorneo | 'todos'>('todos');
+  protected readonly orden = signal<Orden>('estado');
+  protected readonly FILTROS: { valor: EstadoTorneo | 'todos'; texto: string }[] = [
+    { valor: 'todos', texto: 'Todos' },
+    { valor: 'en_curso', texto: 'En curso' },
+    { valor: 'inscripcion', texto: 'Inscripción abierta' },
+    { valor: 'finalizado', texto: 'Finalizados' },
+  ];
+
+  /** Torneos que coinciden con la búsqueda y el estado, en el orden elegido. */
+  protected readonly torneosVisibles = computed(() => {
+    const texto = this.normalizar(this.busqueda());
+    const estado = this.estadoFiltro();
+    const comparar: Record<Orden, (a: Torneo, b: Torneo) => number> = {
+      estado: (a, b) => PRIORIDAD[a.estado] - PRIORIDAD[b.estado] || a.nombre.localeCompare(b.nombre, 'es'),
+      nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
+      recientes: (a, b) => b.id - a.id,
+      inscritos: (a, b) => b.inscritos - a.inscritos || a.nombre.localeCompare(b.nombre, 'es'),
+    };
+    return this.torneos()
+      .filter(t => estado === 'todos' || t.estado === estado)
+      .filter(t => !texto || this.normalizar(`${t.nombre} ${t.disciplina} ${t.campeon ?? ''}`).includes(texto))
+      .sort(comparar[this.orden()]);
+  });
+
+  /** Cantidad de torneos por estado, para las etiquetas del filtro. */
+  protected cuenta(estado: EstadoTorneo | 'todos'): number {
+    return estado === 'todos' ? this.torneos().length : this.torneos().filter(t => t.estado === estado).length;
+  }
+
+  protected limpiarFiltros(): void {
+    this.busqueda.set('');
+    this.estadoFiltro.set('todos');
+  }
+
+  /** Minúsculas y sin tildes, para buscar "padel" y encontrar "Pádel". */
+  private normalizar(texto: string): string {
+    return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  }
 
   /** Cupos libres del torneo abierto. */
   protected readonly libres = computed(() => {

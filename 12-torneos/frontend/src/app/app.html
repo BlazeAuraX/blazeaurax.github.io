@@ -16,8 +16,27 @@
     <aside>
       <section class="tarjeta">
         <h2>Torneos</h2>
+        <div class="filtros">
+          <input type="search" placeholder="Buscar por nombre, disciplina o campeón" aria-label="Buscar torneos"
+            [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
+          <div class="estados" role="group" aria-label="Filtrar por estado">
+            @for (f of FILTROS; track f.valor) {
+              <button type="button" class="chip" [attr.aria-pressed]="estadoFiltro() === f.valor" (click)="estadoFiltro.set(f.valor)">
+                {{ f.texto }} ({{ cuenta(f.valor) }})
+              </button>
+            }
+          </div>
+          <label class="orden">Ordenar por
+            <select [ngModel]="orden()" (ngModelChange)="orden.set($event)">
+              <option value="estado">Estado (en curso primero)</option>
+              <option value="nombre">Nombre (A-Z)</option>
+              <option value="recientes">Más recientes</option>
+              <option value="inscritos">Más inscritos</option>
+            </select>
+          </label>
+        </div>
         <ul class="lista">
-          @for (t of torneos(); track t.id) {
+          @for (t of torneosVisibles(); track t.id) {
             <li>
               <button type="button" class="torneo" [attr.aria-pressed]="t.id === detalle()?.id" (click)="abrir(t.id)">
                 <strong>{{ t.nombre }}</strong>
@@ -28,6 +47,8 @@
                 }
               </button>
             </li>
+          } @empty {
+            <li class="vacio">Ningún torneo coincide. <button type="button" class="enlace" (click)="limpiarFiltros()">Quitar filtros</button></li>
           }
         </ul>
       </section>
