@@ -1,6 +1,6 @@
 // Interfaz del lector de boletas: lee la imagen con Tesseract.js (OCR en el navegador),
 // extrae y valida los datos con src/boletas.js y guarda el registro en localStorage.
-import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js';
+import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js?v=3';
 
 const TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js';
 const CLAVE = 'demo-boletas-v1';

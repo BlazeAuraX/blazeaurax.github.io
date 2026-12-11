@@ -82,6 +82,31 @@ test('folio aunque el OCR lea "N°" como "NI" o "N*"', () => {
   assert.equal(extraer('BOLETA ELECTRONICA N° 000187').folio, 187);
 });
 
+test('boleta real de estacionamiento: mes en letras, frase legal del IVA y total redondeado', () => {
+  const texto = `CONCESIONES COQUIMBO S.A
+R.U.T.: 76.161.374-K
+BOLETA ELECTRONICA N° 7045119
+Sucursal: Coquimbo
+28 AGO 2026 13:52:11
+$ 31,00 el minuto
+09:00 a 21:00 horas
+HORA : 13:33:58 a 13:52:11
+TIEMPO ESTACIONADO: 18
+MONTO NETO : $469
+IVA : $89
+TOTAL VENTA : $558
+TOTAL A PAGAR : $560
+El IVA de esta boleta es $89`;
+  const doc = extraer(texto);
+  assert.equal(doc.fecha, '2026-08-28');
+  assert.deepEqual([doc.neto, doc.iva, doc.total], [469, 89, 558]);
+  assert.equal(doc.items.length, 0);
+  assert.equal(doc.folio, 7045119);
+  assert.equal(estado(validar(doc, { hoy: HOY })), 'alerta');
+  assert.equal(extraer('El IVA de esta boleta es $1.596\nTOTAL $ 9.996').iva, 1596);
+  assert.equal(leerFecha('05 DIC 2026'), '2026-12-05');
+});
+
 test('extrae una factura y valida que los productos sumen el neto', () => {
   const doc = extraer(FACTURA);
   assert.equal(doc.tipo, 'factura');

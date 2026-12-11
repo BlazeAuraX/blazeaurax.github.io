@@ -71,16 +71,25 @@ export function leerRut(texto) {
   return { cuerpo, dv, formateado, valido: digitoVerificador(cuerpo) === dv };
 }
 
+const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
 /**
- * Lee una fecha dd/mm/aaaa (también con - o .) y la devuelve en formato ISO.
+ * Lee una fecha dd/mm/aaaa (también con - o .) o con el mes en letras ("28 AGO 2026")
+ * y la devuelve en formato ISO.
  * @param {string} texto
  * @returns {string|null} "aaaa-mm-dd" o null si no hay una fecha real.
  */
 export function leerFecha(texto) {
-  const m = /\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b/.exec(String(texto ?? ''));
-  if (!m) return null;
+  const t = String(texto ?? '');
+  let m = /\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b/.exec(t);
+  let mes;
+  if (m) mes = Number(m[2]);
+  else {
+    m = /\b(\d{1,2})[\s/.-]*(ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|SET|OCT|NOV|DIC)[A-Z]*\.?[\s/.-]*(\d{4})\b/i.exec(t);
+    if (!m) return null;
+    mes = MESES.indexOf(m[2].toUpperCase().replace('SET', 'SEP')) + 1;
+  }
   const dia = Number(m[1]);
-  const mes = Number(m[2]);
   const anio = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
   const fecha = new Date(Date.UTC(anio, mes - 1, dia));
   if (fecha.getUTCMonth() !== mes - 1 || fecha.getUTCDate() !== dia) return null;
@@ -148,16 +157,18 @@ export function extraer(texto) {
     }
     const { texto: rotulo, monto: valor } = partirLinea(linea);
     const r = etiqueta(rotulo);
-    if (valor !== null && /^(SUB\s?TOTAL|NETO|MONTO NETO|IVA|I\.V\.A|TOTAL)/.test(r)) {
+    // "El IVA de esta boleta es $89" es la frase que exige la ley en las boletas.
+    if (valor !== null && /^(SUB\s?TOTAL|NETO|MONTO NETO|IVA|I\.V\.A|TOTAL)|IVA DE ESTA/.test(r)) {
       if (indiceTotales < 0) indiceTotales = i;
       if (/^(NETO|MONTO NETO)/.test(r)) doc.neto = valor;
-      else if (/^(IVA|I\.V\.A)/.test(r)) doc.iva = valor;
-      else if (/^TOTAL/.test(r)) doc.total = valor;
+      else if (/^(IVA|I\.V\.A)|IVA DE ESTA/.test(r)) doc.iva ??= valor;
+      // Se usa el primer total: "TOTAL A PAGAR" puede venir redondeado para pago en efectivo.
+      else if (/^TOTAL/.test(r)) doc.total ??= valor;
       return;
     }
     // Una línea de producto: cantidad, descripción y monto, antes de los totales.
     const item = /^(\d{1,3})\s*[xX]?\s+(.*[A-Za-zÁÉÍÓÚÑáéíóúñ].*?)$/.exec(rotulo);
-    if (item && valor !== null && indiceTotales < 0 && i > indiceRut) {
+    if (item && valor !== null && !leerFecha(linea) && !/\d:\d\d/.test(linea) && indiceTotales < 0 && i > indiceRut) {
       doc.items.push({ cantidad: Number(item[1]), descripcion: item[2].trim(), monto: valor });
     }
   });
