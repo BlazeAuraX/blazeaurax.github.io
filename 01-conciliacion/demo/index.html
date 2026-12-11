@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conciliación bancaria · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css">
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: las reglas de conciliar.py y de las vistas SQL se replican en JavaScript. El proceso real usa Python y SQLite y exporta CSV para Power BI.</span>
+    <a href="../README.md" data-codigo="01-conciliacion/">Ver código</a>
+  </div>
+  <main>
+    <h1>Conciliación bancaria</h1>
+    <p class="bajada">Cruza la cartola del banco con la contabilidad por referencia. Cada movimiento queda como conciliado,
+      con diferencia de monto o presente en un solo lado. Las filas con errores no se pierden: van a rechazados con su motivo.</p>
+
+    <div class="rejilla">
+      <section class="tarjeta"><h2>banco.csv</h2><textarea id="banco" rows="9" spellcheck="false" aria-label="Contenido de banco.csv"></textarea></section>
+      <section class="tarjeta"><h2>contabilidad.csv</h2><textarea id="contabilidad" rows="9" spellcheck="false" aria-label="Contenido de contabilidad.csv"></textarea></section>
+    </div>
+    <div class="fila" style="margin-bottom:16px">
+      <button class="primario" id="conciliar">Conciliar</button>
+      <button type="button" id="ejemplo">Restaurar ejemplo</button>
+      <span class="error" id="error" role="alert"></span>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+    <section class="tarjeta" style="margin-bottom:16px">
+      <h2>Detalle (vista conciliacion)</h2>
+      <div class="tabla"><table><thead><tr><th>Referencia</th><th>Fecha banco</th><th>Fecha contable</th>
+        <th class="num">Banco</th><th class="num">Contabilidad</th><th class="num">Diferencia</th><th>Estado</th></tr></thead>
+        <tbody id="detalle"></tbody></table></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Rechazados</h2>
+      <div class="tabla"><table><thead><tr><th>Origen</th><th class="num">Línea</th><th>Referencia</th><th>Motivo</th></tr></thead>
+        <tbody id="rechazados"></tbody></table></div>
+    </section>
+  </main>
+  <script src="../../sitio/datos.js"></script>
+  <script src="../../sitio/aviso-demo.js"></script>
+  <script>
+    const EJEMPLO = {
+      banco: 'referencia,fecha,monto_clp\nTRX-001,2026-11-02,85000\nTRX-002,2026-11-04,-45000\ntrx-003,2026-11-05,125000\nTRX-004,2026-11-09,22000\nTRX-005,2026-11-14,-17500\nTRX-006,2026-11-23,65500\nTRX-003,2026-11-06,125000\nTRX-007,2026-11-31,1400',
+      contabilidad: 'referencia,fecha,monto_clp\nTRX-001,2026-11-02,85000\nTRX-002,2026-11-04,-45000\nTRX-003,2026-11-06,128000\nTRX-005,2026-11-14,-17500\nTRX-006,2026-11-23,65500\nTRX-008,2026-11-25,31900',
+    };
+    const $ = id => document.getElementById(id);
+    const clp = n => n === null ? '—' : (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('es-CL');
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function fechaValida(texto) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false;
+      const [a, m, d] = texto.split('-').map(Number);
+      const f = new Date(Date.UTC(a, m - 1, d));
+      return f.getUTCFullYear() === a && f.getUTCMonth() === m - 1 && f.getUTCDate() === d;
+    }
+
+    // Igual que leer_movimientos(): valida cada fila y separa las rechazadas.
+    function leer(texto, origen) {
+      const lineas = texto.replace(/^﻿/, '').split(/\r?\n/);
+      if (lineas[0].trim() !== 'referencia,fecha,monto_clp') throw new Error(`${origen}.csv: encabezado esperado referencia, fecha, monto_clp`);
+      const movimientos = new Map(), rechazados = [];
+      lineas.slice(1).forEach((linea, i) => {
+        if (!linea.trim()) return;
+        const partes = linea.split(',');
+        const referencia = (partes[0] || '').trim().toUpperCase();
+        let motivo = null;
+        if (partes.length !== 3 || partes.some(p => !p)) motivo = 'Se requieren las tres columnas';
+        else if (!referencia) motivo = 'Referencia vacía';
+        else if (!fechaValida(partes[1].trim())) motivo = 'Fecha inválida; se espera AAAA-MM-DD';
+        else if (!/^\s*[+-]?\d+\s*$/.test(partes[2])) motivo = 'Monto no es un número entero';
+        else if (Math.abs(Number(partes[2])) > 1e12) motivo = 'Monto fuera del rango de la demo';
+        else if (movimientos.has(referencia)) motivo = 'Referencia duplicada en este origen';
+        if (motivo) rechazados.push({ origen, linea: i + 2, referencia, motivo });
+        else movimientos.set(referencia, { fecha: partes[1].trim(), monto: Number(partes[2]) });
+      });
+      return { movimientos, rechazados };
+    }
+
+    const ESTADOS = {
+      CONCILIADO: ['bueno', '✓ Conciliado'],
+      DIFERENCIA_MONTO: ['malo', '✕ Diferencia de monto'],
+      SOLO_BANCO: ['alerta', '! Solo en banco'],
+      SOLO_CONTABILIDAD: ['alerta', '! Solo en contabilidad'],
+    };
+
+    function conciliar() {
+      $('error').textContent = '';
+      let b, c;
+      try { b = leer($('banco').value, 'banco'); c = leer($('contabilidad').value, 'contabilidad'); }
+      catch (error) { $('error').textContent = error.message; return; }
+      // Equivale a la vista SQL "conciliacion": un LEFT JOIN por cada origen.
+      const referencias = [...new Set([...b.movimientos.keys(), ...c.movimientos.keys()])].sort();
+      const filas = referencias.map(ref => {
+        const mb = b.movimientos.get(ref), mc = c.movimientos.get(ref);
+        const diferencia = mb && mc ? mb.monto - mc.monto : null;
+        const estado = !mb ? 'SOLO_CONTABILIDAD' : !mc ? 'SOLO_BANCO' : diferencia !== 0 ? 'DIFERENCIA_MONTO' : 'CONCILIADO';
+        return { ref, mb, mc, diferencia, estado };
+      });
+      const cuenta = e => filas.filter(f => f.estado === e).length;
+      const rechazados = [...b.rechazados, ...c.rechazados];
+      $('kpis').innerHTML = [['Conciliados', cuenta('CONCILIADO')], ['Diferencia de monto', cuenta('DIFERENCIA_MONTO')],
+        ['En un solo lado', cuenta('SOLO_BANCO') + cuenta('SOLO_CONTABILIDAD')], ['Filas rechazadas', rechazados.length],
+        ['Diferencia absoluta', clp(filas.reduce((s, f) => s + Math.abs(f.diferencia || 0), 0))]]
+        .map(([t, v]) => `<div class="kpi"><span>${t}</span><strong>${v}</strong></div>`).join('');
+      $('detalle').innerHTML = filas.map(f => {
+        const [tono, texto] = ESTADOS[f.estado];
+        return `<tr><td>${esc(f.ref)}</td><td>${f.mb?.fecha ?? '—'}</td><td>${f.mc?.fecha ?? '—'}</td>
+          <td class="num">${clp(f.mb?.monto ?? null)}</td><td class="num">${clp(f.mc?.monto ?? null)}</td>
+          <td class="num">${clp(f.diferencia)}</td><td><span class="estado ${tono}">${texto}</span></td></tr>`;
+      }).join('') || '<tr><td colspan="7">Sin movimientos válidos.</td></tr>';
+      $('rechazados').innerHTML = rechazados.map(r => `<tr><td>${r.origen}</td><td class="num">${r.linea}</td>
+        <td>${esc(r.referencia || '—')}</td><td>${esc(r.motivo)}</td></tr>`).join('') || '<tr><td colspan="4">Sin rechazos.</td></tr>';
+    }
+
+    const restaurar = () => { $('banco').value = EJEMPLO.banco; $('contabilidad').value = EJEMPLO.contabilidad; conciliar(); };
+    $('conciliar').addEventListener('click', conciliar);
+    $('ejemplo').addEventListener('click', restaurar);
+    restaurar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paulina Valenzuela · Analista de Datos y Desarrolladora Full Stack</title>
+  <meta name="description" content="CV interactivo y portafolio de Paulina Valenzuela: análisis de datos, Power BI, Python, SQL y desarrollo web.">
+  <link rel="stylesheet" href="sitio/estilos.css">
+  <script src="sitio/datos.js" defer></script>
+  <script src="sitio/app.js" defer></script>
+</head>
+<body>
+  <main class="raiz">
+    <header class="heroe">
+      <div class="avatar" aria-hidden="true">PV</div>
+      <div>
+        <h1 id="nombre"></h1>
+        <p class="cargo" id="cargo"></p>
+        <p class="sub" id="ubicacion"></p>
+        <p class="resumen" id="resumen"></p>
+        <nav class="acciones" aria-label="Contacto">
+          <a class="boton principal" id="enlace-cv" download>Descargar CV (PDF)</a>
+          <a class="boton" id="enlace-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="boton" id="enlace-correo">Correo</a>
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Resumen en cifras"></section>
+
+    <section class="tarjeta filtro" aria-labelledby="titulo-filtro">
+      <div class="tarjeta-cab">
+        <div>
+          <h2 id="titulo-filtro">Explora por habilidad</h2>
+          <p class="sub" id="estado-filtro">Elige una habilidad para ver dónde la he usado.</p>
+        </div>
+        <button type="button" class="limpiar" id="limpiar" hidden>Quitar filtro</button>
+      </div>
+      <div id="chips"></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-trayectoria">
+      <h2 id="titulo-trayectoria">Trayectoria</h2>
+      <p class="sub">Haz clic en un cargo para ver el detalle.</p>
+      <div class="linea" id="linea"></div>
+      <article class="detalle" id="detalle" aria-live="polite"></article>
+    </section>
+
+    <section aria-labelledby="titulo-cifras">
+      <h2 id="titulo-cifras" class="titulo-seccion">Resultados</h2>
+      <div class="cifras" id="cifras"></div>
+    </section>
+
+    <section aria-labelledby="titulo-proyectos" id="proyectos">
+      <h2 id="titulo-proyectos" class="titulo-seccion">Proyectos de este portafolio</h2>
+      <p class="intro-proyectos">Cada proyecto parte de un problema típico de negocio y muestra cómo lo resolvería, con datos ficticios. Todos tienen una demo que puedes probar en el navegador.</p>
+      <div class="proyectos" id="lista-proyectos"></div>
+    </section>
+
+    <div class="fila">
+      <section class="tarjeta" aria-labelledby="titulo-formacion">
+        <h2 id="titulo-formacion">Formación continua</h2>
+        <p class="sub">Horas por diplomado o bootcamp</p>
+        <div id="formacion"></div>
+        <p class="sub" id="universidad"></p>
+      </section>
+      <section class="tarjeta" aria-labelledby="titulo-mas">
+        <h2 id="titulo-mas">Idiomas</h2>
+        <div id="idiomas"></div>
+        <h2 class="separado">Sectores</h2>
+        <ul class="etiquetas" id="sectores"></ul>
+        <h2 class="separado">Certificaciones</h2>
+        <ul class="etiquetas" id="certificaciones"></ul>
+      </section>
+    </div>
+
+    <footer class="pie">
+      <p>Página hecha a mano con HTML, CSS y JavaScript, sin librerías. Los proyectos usan datos ficticios.</p>
+    </footer>
+  </main>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+</body>
+</html>

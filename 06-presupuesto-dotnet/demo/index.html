@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de presupuesto · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css">
+  <style>
+    td input { width: 100%; min-width: 90px; text-align: right; font-variant-numeric: tabular-nums; }
+    td input.nombre { text-align: left; min-width: 120px; }
+    .uso { position: relative; height: 10px; width: 90px; background: var(--grid); border-radius: 4px; }
+    .uso i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--series-1); }
+    .uso b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-secondary); }
+    pre { font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: la lógica del endpoint POST /api/presupuesto/evaluar (ASP.NET Core 8) se replica en JavaScript. Edita los montos y el resultado se recalcula al instante.</span>
+    <a href="../README.md" data-codigo="06-presupuesto-dotnet/">Ver código</a>
+  </div>
+  <main>
+    <h1>Control de presupuesto</h1>
+    <p class="bajada">Proyectado = gastado + comprometido. Si supera el presupuesto hay <b>sobregiro</b>;
+      desde el 90% queda en <b>alerta</b>. Montos enteros en CLP.</p>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="tarjeta" style="margin-bottom:16px">
+      <div class="fila" style="margin-bottom:8px"><h2 style="margin:0 auto 0 0">Centros de costo</h2>
+        <button type="button" id="agregar">Agregar centro</button><button type="button" id="ejemplo">Restaurar ejemplo</button></div>
+      <div class="tabla"><table>
+        <thead><tr><th>Centro</th><th class="num">Presupuesto</th><th class="num">Gastado</th><th class="num">Comprometido</th>
+          <th class="num">Proyectado</th><th class="num">Saldo</th><th>Uso</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="centros"></tbody>
+      </table></div>
+      <p class="pista">La línea vertical de cada barra marca el 90% del presupuesto.</p>
+      <div id="errores" class="error" role="alert"></div>
+    </section>
+
+    <details class="tarjeta">
+      <summary>Ver la llamada a la API (JSON)</summary>
+      <pre id="json"></pre>
+    </details>
+  </main>
+  <script src="../../sitio/datos.js"></script>
+  <script src="../../sitio/aviso-demo.js"></script>
+  <script>
+    const EJEMPLO = [
+      { centro: 'Operaciones', presupuesto: 1000000, gastado: 690000, comprometido: 210000 },
+      { centro: 'Tecnología', presupuesto: 700000, gastado: 610000, comprometido: 150000 },
+      { centro: 'Administración', presupuesto: 500000, gastado: 260000, comprometido: 70000 },
+    ];
+    let filas = structuredClone(EJEMPLO);
+    const $ = id => document.getElementById(id);
+    const clp = n => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('es-CL');
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const montoValido = m => Number.isInteger(m) && m >= 0 && m <= 1e12;
+
+    // Mismas reglas que Program.cs: validación por fila, centros únicos y estado.
+    function evaluar(entradas) {
+      if (entradas.length < 1 || entradas.length > 100) return { status: 400, errors: { centros: ['Envía entre 1 y 100 centros de costo.'] } };
+      const vistos = new Set(), centros = [], errors = {};
+      entradas.forEach((e, i) => {
+        const centro = (e.centro || '').trim();
+        if (!centro || centro.length > 80 || ![e.presupuesto, e.gastado, e.comprometido].every(montoValido)) {
+          errors[`centros[${i}]`] = ['Se requiere un nombre de hasta 80 caracteres y tres montos enteros entre 0 y 10^12 CLP.'];
+          return;
+        }
+        if (vistos.has(centro.toLowerCase())) { errors[`centros[${i}]`] = ['El centro de costo está duplicado.']; return; }
+        vistos.add(centro.toLowerCase());
+        const proyectado = e.gastado + e.comprometido;
+        const porcentajeUso = e.presupuesto === 0 ? null : Math.round(10000 * proyectado / e.presupuesto) / 100;
+        const estado = proyectado > e.presupuesto ? 'sobregiro'
+          : e.presupuesto > 0 && proyectado >= 0.9 * e.presupuesto ? 'alerta' : 'en_rango';
+        centros.push({ centro, presupuesto: e.presupuesto, proyectado, saldo: e.presupuesto - proyectado, porcentajeUso, estado });
+      });
+      if (Object.keys(errors).length) return { status: 400, errors };
+      const suma = k => centros.reduce((s, c) => s + c[k], 0);
+      return { status: 200, presupuestoTotal: suma('presupuesto'), proyectadoTotal: suma('proyectado'), saldoTotal: suma('saldo'), centros };
+    }
+
+    const ESTADOS = { en_rango: ['bueno', '✓ En rango'], alerta: ['alerta', '! Alerta'], sobregiro: ['malo', '✕ Sobregiro'] };
+
+    function dibujarTabla() {
+      $('centros').innerHTML = filas.map((f, i) => `<tr data-i="${i}">
+        <td><input class="nombre" data-k="centro" value="${esc(f.centro)}" aria-label="Nombre del centro"></td>
+        ${['presupuesto', 'gastado', 'comprometido'].map(k => `<td><input data-k="${k}" inputmode="numeric" value="${f[k]}" aria-label="${k}"></td>`).join('')}
+        <td class="num" data-r="proyectado"></td><td class="num" data-r="saldo"></td><td data-r="uso"></td><td data-r="estado"></td>
+        <td><button type="button" data-quitar="${i}" aria-label="Quitar centro">✕</button></td></tr>`).join('');
+      recalcular();
+    }
+
+    function recalcular() {
+      const entradas = filas.map(f => ({ ...f, presupuesto: Number(f.presupuesto), gastado: Number(f.gastado), comprometido: Number(f.comprometido) }));
+      const r = evaluar(entradas);
+      $('json').textContent = 'POST /api/presupuesto/evaluar\n' + JSON.stringify(entradas, null, 2) +
+        '\n\nRespuesta ' + r.status + '\n' + JSON.stringify({ ...r, status: undefined }, null, 2);
+      $('errores').innerHTML = r.errors ? Object.entries(r.errors).map(([k, v]) => `${esc(k)}: ${esc(v[0])}`).join('<br>') : '';
+      const filasHtml = $('centros').querySelectorAll('tr');
+      filasHtml.forEach(tr => tr.querySelectorAll('[data-r]').forEach(td => { td.textContent = '—'; }));
+      if (r.status !== 200) {
+        $('kpis').innerHTML = '<div class="kpi"><span>Estado</span><strong>Revisa los datos</strong></div>';
+        return;
+      }
+      r.centros.forEach((c, i) => {
+        const tr = filasHtml[i];
+        tr.querySelector('[data-r=proyectado]').textContent = clp(c.proyectado);
+        tr.querySelector('[data-r=saldo]').textContent = clp(c.saldo);
+        const ancho = c.porcentajeUso === null ? 0 : Math.min(c.porcentajeUso, 120) / 120 * 100;
+        tr.querySelector('[data-r=uso]').innerHTML = `<div class="fila" style="gap:8px;align-items:center;flex-wrap:nowrap">
+          <div class="uso" title="${c.porcentajeUso ?? '—'}%"><i style="width:${ancho}%"></i><b style="left:${90 / 120 * 100}%"></b></div>
+          <span>${c.porcentajeUso === null ? '—' : c.porcentajeUso.toLocaleString('es-CL') + '%'}</span></div>`;
+        const [tono, texto] = ESTADOS[c.estado];
+        tr.querySelector('[data-r=estado]').innerHTML = `<span class="estado ${tono}">${texto}</span>`;
+      });
+      const usoTotal = r.presupuestoTotal ? Math.round(1000 * r.proyectadoTotal / r.presupuestoTotal) / 10 : null;
+      $('kpis').innerHTML = [['Presupuesto total', clp(r.presupuestoTotal)], ['Proyectado', clp(r.proyectadoTotal)],
+        ['Saldo', clp(r.saldoTotal)], ['Uso total', usoTotal === null ? '—' : usoTotal.toLocaleString('es-CL') + '%']]
+        .map(([t, v]) => `<div class="kpi"><span>${t}</span><strong>${v}</strong></div>`).join('');
+    }
+
+    $('centros').addEventListener('input', e => {
+      const i = e.target.closest('tr')?.dataset.i, k = e.target.dataset.k;
+      if (i === undefined || !k) return;
+      filas[i][k] = k === 'centro' ? e.target.value : e.target.value.replace(/\./g, '').trim();
+      recalcular();
+    });
+    $('centros').addEventListener('click', e => {
+      const i = e.target.dataset.quitar;
+      if (i === undefined) return;
+      filas.splice(Number(i), 1);
+      dibujarTabla();
+    });
+    $('agregar').addEventListener('click', () => { filas.push({ centro: 'Nuevo centro', presupuesto: 300000, gastado: 0, comprometido: 0 }); dibujarTabla(); });
+    $('ejemplo').addEventListener('click', () => { filas = structuredClone(EJEMPLO); dibujarTabla(); });
+    dibujarTabla();
+  </script>
+</body>
+</html>

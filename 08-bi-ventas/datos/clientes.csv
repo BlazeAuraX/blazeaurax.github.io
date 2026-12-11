@@ -1,0 +1,421 @@
+cliente_id,segmento,region,macrozona
+C0001,Empresa,Metropolitana,Metropolitana
+C0002,Persona,Metropolitana,Metropolitana
+C0003,Persona,Maule,Centro
+C0004,Empresa,La Araucanía,Sur
+C0005,Empresa,Metropolitana,Metropolitana
+C0006,Persona,Valparaíso,Centro
+C0007,Persona,Tarapacá,Norte
+C0008,Persona,Metropolitana,Metropolitana
+C0009,Persona,Valparaíso,Centro
+C0010,Empresa,Biobío,Sur
+C0011,Persona,Biobío,Sur
+C0012,Empresa,Metropolitana,Metropolitana
+C0013,Persona,Los Lagos,Sur
+C0014,Empresa,Coquimbo,Centro
+C0015,Persona,Biobío,Sur
+C0016,Persona,Biobío,Sur
+C0017,Persona,Metropolitana,Metropolitana
+C0018,Persona,Metropolitana,Metropolitana
+C0019,Persona,Biobío,Sur
+C0020,Persona,Biobío,Sur
+C0021,Empresa,O'Higgins,Centro
+C0022,Persona,Valparaíso,Centro
+C0023,Persona,Atacama,Norte
+C0024,Persona,Coquimbo,Centro
+C0025,Persona,Metropolitana,Metropolitana
+C0026,Persona,Metropolitana,Metropolitana
+C0027,Persona,Metropolitana,Metropolitana
+C0028,Persona,Metropolitana,Metropolitana
+C0029,Persona,Valparaíso,Centro
+C0030,Persona,Valparaíso,Centro
+C0031,Persona,Aysén,Austral
+C0032,Persona,Metropolitana,Metropolitana
+C0033,Persona,Biobío,Sur
+C0034,Empresa,Valparaíso,Centro
+C0035,Persona,Metropolitana,Metropolitana
+C0036,Persona,Valparaíso,Centro
+C0037,Persona,La Araucanía,Sur
+C0038,Persona,Metropolitana,Metropolitana
+C0039,Persona,La Araucanía,Sur
+C0040,Persona,Metropolitana,Metropolitana
+C0041,Persona,Metropolitana,Metropolitana
+C0042,Persona,Metropolitana,Metropolitana
+C0043,Persona,Metropolitana,Metropolitana
+C0044,Persona,Magallanes,Austral
+C0045,Empresa,Coquimbo,Centro
+C0046,Persona,Coquimbo,Centro
+C0047,Persona,Biobío,Sur
+C0048,Persona,Antofagasta,Norte
+C0049,Persona,Magallanes,Austral
+C0050,Persona,Los Lagos,Sur
+C0051,Persona,Arica y Parinacota,Norte
+C0052,Persona,O'Higgins,Centro
+C0053,Persona,Metropolitana,Metropolitana
+C0054,Persona,Coquimbo,Centro
+C0055,Persona,Metropolitana,Metropolitana
+C0056,Persona,La Araucanía,Sur
+C0057,Empresa,Metropolitana,Metropolitana
+C0058,Persona,La Araucanía,Sur
+C0059,Persona,Metropolitana,Metropolitana
+C0060,Empresa,Metropolitana,Metropolitana
+C0061,Persona,Ñuble,Sur
+C0062,Persona,Ñuble,Sur
+C0063,Persona,Arica y Parinacota,Norte
+C0064,Persona,Tarapacá,Norte
+C0065,Persona,La Araucanía,Sur
+C0066,Empresa,Metropolitana,Metropolitana
+C0067,Persona,La Araucanía,Sur
+C0068,Persona,Coquimbo,Centro
+C0069,Persona,Atacama,Norte
+C0070,Empresa,Ñuble,Sur
+C0071,Persona,Metropolitana,Metropolitana
+C0072,Persona,Metropolitana,Metropolitana
+C0073,Persona,Metropolitana,Metropolitana
+C0074,Persona,Metropolitana,Metropolitana
+C0075,Persona,Valparaíso,Centro
+C0076,Persona,Magallanes,Austral
+C0077,Persona,Metropolitana,Metropolitana
+C0078,Persona,Coquimbo,Centro
+C0079,Persona,Metropolitana,Metropolitana
+C0080,Persona,Valparaíso,Centro
+C0081,Persona,Atacama,Norte
+C0082,Persona,Valparaíso,Centro
+C0083,Empresa,Biobío,Sur
+C0084,Persona,Metropolitana,Metropolitana
+C0085,Empresa,Valparaíso,Centro
+C0086,Persona,Los Ríos,Sur
+C0087,Persona,Metropolitana,Metropolitana
+C0088,Persona,Biobío,Sur
+C0089,Persona,Coquimbo,Centro
+C0090,Persona,Metropolitana,Metropolitana
+C0091,Persona,Maule,Centro
+C0092,Empresa,Aysén,Austral
+C0093,Persona,Metropolitana,Metropolitana
+C0094,Persona,Biobío,Sur
+C0095,Persona,Valparaíso,Centro
+C0096,Persona,Metropolitana,Metropolitana
+C0097,Persona,Metropolitana,Metropolitana
+C0098,Persona,Metropolitana,Metropolitana
+C0099,Empresa,Metropolitana,Metropolitana
+C0100,Persona,Magallanes,Austral
+C0101,Persona,Los Lagos,Sur
+C0102,Empresa,Biobío,Sur
+C0103,Persona,Metropolitana,Metropolitana
+C0104,Empresa,Metropolitana,Metropolitana
+C0105,Persona,Metropolitana,Metropolitana
+C0106,Persona,Metropolitana,Metropolitana
+C0107,Persona,Metropolitana,Metropolitana
+C0108,Persona,Los Lagos,Sur
+C0109,Persona,Metropolitana,Metropolitana
+C0110,Persona,Valparaíso,Centro
+C0111,Persona,Los Lagos,Sur
+C0112,Persona,Metropolitana,Metropolitana
+C0113,Persona,Antofagasta,Norte
+C0114,Persona,Metropolitana,Metropolitana
+C0115,Persona,Valparaíso,Centro
+C0116,Persona,Atacama,Norte
+C0117,Persona,Metropolitana,Metropolitana
+C0118,Empresa,Metropolitana,Metropolitana
+C0119,Persona,La Araucanía,Sur
+C0120,Persona,Metropolitana,Metropolitana
+C0121,Persona,Metropolitana,Metropolitana
+C0122,Persona,Metropolitana,Metropolitana
+C0123,Persona,Valparaíso,Centro
+C0124,Persona,Metropolitana,Metropolitana
+C0125,Persona,O'Higgins,Centro
+C0126,Persona,Metropolitana,Metropolitana
+C0127,Persona,Atacama,Norte
+C0128,Persona,Magallanes,Austral
+C0129,Persona,Atacama,Norte
+C0130,Persona,Metropolitana,Metropolitana
+C0131,Persona,La Araucanía,Sur
+C0132,Empresa,Metropolitana,Metropolitana
+C0133,Persona,Biobío,Sur
+C0134,Persona,Metropolitana,Metropolitana
+C0135,Empresa,Metropolitana,Metropolitana
+C0136,Persona,Biobío,Sur
+C0137,Persona,O'Higgins,Centro
+C0138,Empresa,Valparaíso,Centro
+C0139,Persona,Coquimbo,Centro
+C0140,Persona,Metropolitana,Metropolitana
+C0141,Persona,Maule,Centro
+C0142,Persona,Metropolitana,Metropolitana
+C0143,Persona,Metropolitana,Metropolitana
+C0144,Empresa,Biobío,Sur
+C0145,Persona,Metropolitana,Metropolitana
+C0146,Persona,Arica y Parinacota,Norte
+C0147,Persona,Metropolitana,Metropolitana
+C0148,Persona,Maule,Centro
+C0149,Empresa,Metropolitana,Metropolitana
+C0150,Persona,Atacama,Norte
+C0151,Persona,La Araucanía,Sur
+C0152,Persona,Biobío,Sur
+C0153,Empresa,Valparaíso,Centro
+C0154,Persona,Metropolitana,Metropolitana
+C0155,Persona,Biobío,Sur
+C0156,Persona,La Araucanía,Sur
+C0157,Empresa,Metropolitana,Metropolitana
+C0158,Persona,Ñuble,Sur
+C0159,Persona,Metropolitana,Metropolitana
+C0160,Persona,Valparaíso,Centro
+C0161,Persona,Biobío,Sur
+C0162,Persona,Biobío,Sur
+C0163,Persona,Tarapacá,Norte
+C0164,Persona,Metropolitana,Metropolitana
+C0165,Persona,Biobío,Sur
+C0166,Persona,Biobío,Sur
+C0167,Empresa,Biobío,Sur
+C0168,Persona,La Araucanía,Sur
+C0169,Persona,Valparaíso,Centro
+C0170,Persona,Metropolitana,Metropolitana
+C0171,Persona,Biobío,Sur
+C0172,Persona,Tarapacá,Norte
+C0173,Persona,Metropolitana,Metropolitana
+C0174,Persona,Los Lagos,Sur
+C0175,Persona,Metropolitana,Metropolitana
+C0176,Persona,Los Lagos,Sur
+C0177,Empresa,Los Lagos,Sur
+C0178,Empresa,Los Lagos,Sur
+C0179,Persona,Los Lagos,Sur
+C0180,Persona,Coquimbo,Centro
+C0181,Persona,Maule,Centro
+C0182,Persona,Metropolitana,Metropolitana
+C0183,Persona,Metropolitana,Metropolitana
+C0184,Persona,Metropolitana,Metropolitana
+C0185,Persona,Arica y Parinacota,Norte
+C0186,Persona,Metropolitana,Metropolitana
+C0187,Persona,Maule,Centro
+C0188,Empresa,Metropolitana,Metropolitana
+C0189,Persona,O'Higgins,Centro
+C0190,Persona,Metropolitana,Metropolitana
+C0191,Persona,Maule,Centro
+C0192,Persona,Metropolitana,Metropolitana
+C0193,Persona,Metropolitana,Metropolitana
+C0194,Persona,Coquimbo,Centro
+C0195,Persona,Los Lagos,Sur
+C0196,Persona,La Araucanía,Sur
+C0197,Persona,Metropolitana,Metropolitana
+C0198,Persona,Arica y Parinacota,Norte
+C0199,Persona,Metropolitana,Metropolitana
+C0200,Persona,Metropolitana,Metropolitana
+C0201,Persona,Metropolitana,Metropolitana
+C0202,Persona,Metropolitana,Metropolitana
+C0203,Empresa,Biobío,Sur
+C0204,Persona,Coquimbo,Centro
+C0205,Persona,Metropolitana,Metropolitana
+C0206,Persona,Biobío,Sur
+C0207,Persona,O'Higgins,Centro
+C0208,Empresa,Valparaíso,Centro
+C0209,Persona,Metropolitana,Metropolitana
+C0210,Empresa,Biobío,Sur
+C0211,Persona,Metropolitana,Metropolitana
+C0212,Persona,Valparaíso,Centro
+C0213,Persona,Metropolitana,Metropolitana
+C0214,Empresa,Metropolitana,Metropolitana
+C0215,Persona,Maule,Centro
+C0216,Persona,Coquimbo,Centro
+C0217,Persona,Valparaíso,Centro
+C0218,Empresa,Metropolitana,Metropolitana
+C0219,Persona,Metropolitana,Metropolitana
+C0220,Persona,Metropolitana,Metropolitana
+C0221,Persona,O'Higgins,Centro
+C0222,Persona,Metropolitana,Metropolitana
+C0223,Persona,La Araucanía,Sur
+C0224,Persona,Maule,Centro
+C0225,Persona,Biobío,Sur
+C0226,Persona,La Araucanía,Sur
+C0227,Persona,Metropolitana,Metropolitana
+C0228,Persona,Metropolitana,Metropolitana
+C0229,Persona,Ñuble,Sur
+C0230,Persona,Metropolitana,Metropolitana
+C0231,Persona,Atacama,Norte
+C0232,Persona,Metropolitana,Metropolitana
+C0233,Empresa,Metropolitana,Metropolitana
+C0234,Persona,Metropolitana,Metropolitana
+C0235,Empresa,O'Higgins,Centro
+C0236,Persona,Metropolitana,Metropolitana
+C0237,Persona,Metropolitana,Metropolitana
+C0238,Persona,Metropolitana,Metropolitana
+C0239,Persona,Metropolitana,Metropolitana
+C0240,Persona,Biobío,Sur
+C0241,Empresa,Metropolitana,Metropolitana
+C0242,Persona,Metropolitana,Metropolitana
+C0243,Persona,Biobío,Sur
+C0244,Persona,Metropolitana,Metropolitana
+C0245,Persona,Metropolitana,Metropolitana
+C0246,Persona,Valparaíso,Centro
+C0247,Empresa,Metropolitana,Metropolitana
+C0248,Persona,Metropolitana,Metropolitana
+C0249,Empresa,Metropolitana,Metropolitana
+C0250,Empresa,Metropolitana,Metropolitana
+C0251,Empresa,Metropolitana,Metropolitana
+C0252,Persona,Metropolitana,Metropolitana
+C0253,Persona,Tarapacá,Norte
+C0254,Persona,Valparaíso,Centro
+C0255,Persona,Antofagasta,Norte
+C0256,Persona,Valparaíso,Centro
+C0257,Persona,Ñuble,Sur
+C0258,Persona,Maule,Centro
+C0259,Empresa,Metropolitana,Metropolitana
+C0260,Persona,Tarapacá,Norte
+C0261,Persona,Magallanes,Austral
+C0262,Persona,Metropolitana,Metropolitana
+C0263,Persona,Metropolitana,Metropolitana
+C0264,Persona,Los Lagos,Sur
+C0265,Empresa,Tarapacá,Norte
+C0266,Persona,Coquimbo,Centro
+C0267,Persona,Metropolitana,Metropolitana
+C0268,Persona,O'Higgins,Centro
+C0269,Persona,Valparaíso,Centro
+C0270,Empresa,Maule,Centro
+C0271,Persona,Biobío,Sur
+C0272,Empresa,Coquimbo,Centro
+C0273,Persona,Metropolitana,Metropolitana
+C0274,Persona,Los Lagos,Sur
+C0275,Empresa,Maule,Centro
+C0276,Persona,O'Higgins,Centro
+C0277,Persona,Coquimbo,Centro
+C0278,Persona,Biobío,Sur
+C0279,Persona,Coquimbo,Centro
+C0280,Persona,Ñuble,Sur
+C0281,Persona,Metropolitana,Metropolitana
+C0282,Persona,Metropolitana,Metropolitana
+C0283,Persona,Biobío,Sur
+C0284,Persona,Coquimbo,Centro
+C0285,Persona,Metropolitana,Metropolitana
+C0286,Persona,O'Higgins,Centro
+C0287,Persona,Maule,Centro
+C0288,Persona,Metropolitana,Metropolitana
+C0289,Persona,Metropolitana,Metropolitana
+C0290,Persona,Metropolitana,Metropolitana
+C0291,Persona,Metropolitana,Metropolitana
+C0292,Empresa,Biobío,Sur
+C0293,Persona,La Araucanía,Sur
+C0294,Persona,Metropolitana,Metropolitana
+C0295,Empresa,Metropolitana,Metropolitana
+C0296,Persona,Biobío,Sur
+C0297,Persona,Valparaíso,Centro
+C0298,Persona,Metropolitana,Metropolitana
+C0299,Persona,O'Higgins,Centro
+C0300,Persona,Arica y Parinacota,Norte
+C0301,Persona,Coquimbo,Centro
+C0302,Persona,Metropolitana,Metropolitana
+C0303,Persona,O'Higgins,Centro
+C0304,Persona,Metropolitana,Metropolitana
+C0305,Persona,Coquimbo,Centro
+C0306,Persona,O'Higgins,Centro
+C0307,Persona,Metropolitana,Metropolitana
+C0308,Persona,Metropolitana,Metropolitana
+C0309,Persona,Maule,Centro
+C0310,Persona,O'Higgins,Centro
+C0311,Empresa,Metropolitana,Metropolitana
+C0312,Empresa,Valparaíso,Centro
+C0313,Persona,Metropolitana,Metropolitana
+C0314,Persona,Valparaíso,Centro
+C0315,Persona,Metropolitana,Metropolitana
+C0316,Persona,Los Lagos,Sur
+C0317,Empresa,Metropolitana,Metropolitana
+C0318,Persona,Valparaíso,Centro
+C0319,Empresa,Valparaíso,Centro
+C0320,Persona,Metropolitana,Metropolitana
+C0321,Persona,Los Lagos,Sur
+C0322,Empresa,O'Higgins,Centro
+C0323,Persona,La Araucanía,Sur
+C0324,Persona,La Araucanía,Sur
+C0325,Persona,Metropolitana,Metropolitana
+C0326,Empresa,Valparaíso,Centro
+C0327,Persona,Los Lagos,Sur
+C0328,Persona,Biobío,Sur
+C0329,Persona,Atacama,Norte
+C0330,Empresa,Antofagasta,Norte
+C0331,Persona,Metropolitana,Metropolitana
+C0332,Empresa,Magallanes,Austral
+C0333,Persona,Ñuble,Sur
+C0334,Persona,Biobío,Sur
+C0335,Persona,Metropolitana,Metropolitana
+C0336,Persona,Metropolitana,Metropolitana
+C0337,Persona,Magallanes,Austral
+C0338,Persona,Metropolitana,Metropolitana
+C0339,Persona,Maule,Centro
+C0340,Persona,Valparaíso,Centro
+C0341,Empresa,O'Higgins,Centro
+C0342,Empresa,Valparaíso,Centro
+C0343,Persona,Arica y Parinacota,Norte
+C0344,Persona,Metropolitana,Metropolitana
+C0345,Persona,Metropolitana,Metropolitana
+C0346,Persona,O'Higgins,Centro
+C0347,Persona,O'Higgins,Centro
+C0348,Persona,Biobío,Sur
+C0349,Persona,O'Higgins,Centro
+C0350,Persona,Metropolitana,Metropolitana
+C0351,Persona,Metropolitana,Metropolitana
+C0352,Empresa,Biobío,Sur
+C0353,Persona,Valparaíso,Centro
+C0354,Persona,Maule,Centro
+C0355,Empresa,Metropolitana,Metropolitana
+C0356,Persona,O'Higgins,Centro
+C0357,Persona,Los Lagos,Sur
+C0358,Empresa,Metropolitana,Metropolitana
+C0359,Persona,Antofagasta,Norte
+C0360,Persona,Metropolitana,Metropolitana
+C0361,Persona,Coquimbo,Centro
+C0362,Persona,Biobío,Sur
+C0363,Persona,Los Lagos,Sur
+C0364,Persona,O'Higgins,Centro
+C0365,Persona,Antofagasta,Norte
+C0366,Persona,Metropolitana,Metropolitana
+C0367,Persona,La Araucanía,Sur
+C0368,Persona,Metropolitana,Metropolitana
+C0369,Empresa,Metropolitana,Metropolitana
+C0370,Persona,Metropolitana,Metropolitana
+C0371,Persona,O'Higgins,Centro
+C0372,Persona,Metropolitana,Metropolitana
+C0373,Persona,Metropolitana,Metropolitana
+C0374,Persona,Biobío,Sur
+C0375,Persona,Metropolitana,Metropolitana
+C0376,Persona,Metropolitana,Metropolitana
+C0377,Persona,Metropolitana,Metropolitana
+C0378,Persona,Aysén,Austral
+C0379,Persona,Metropolitana,Metropolitana
+C0380,Persona,Valparaíso,Centro
+C0381,Persona,Maule,Centro
+C0382,Persona,Ñuble,Sur
+C0383,Persona,Metropolitana,Metropolitana
+C0384,Persona,Metropolitana,Metropolitana
+C0385,Persona,Coquimbo,Centro
+C0386,Persona,Metropolitana,Metropolitana
+C0387,Persona,Valparaíso,Centro
+C0388,Empresa,Metropolitana,Metropolitana
+C0389,Persona,Magallanes,Austral
+C0390,Empresa,Metropolitana,Metropolitana
+C0391,Persona,Biobío,Sur
+C0392,Persona,Maule,Centro
+C0393,Persona,Metropolitana,Metropolitana
+C0394,Persona,Los Lagos,Sur
+C0395,Persona,Metropolitana,Metropolitana
+C0396,Persona,Los Ríos,Sur
+C0397,Persona,La Araucanía,Sur
+C0398,Persona,Metropolitana,Metropolitana
+C0399,Persona,Metropolitana,Metropolitana
+C0400,Persona,Metropolitana,Metropolitana
+C0401,Persona,Metropolitana,Metropolitana
+C0402,Persona,Metropolitana,Metropolitana
+C0403,Empresa,Metropolitana,Metropolitana
+C0404,Persona,Metropolitana,Metropolitana
+C0405,Persona,Metropolitana,Metropolitana
+C0406,Persona,Metropolitana,Metropolitana
+C0407,Persona,Valparaíso,Centro
+C0408,Persona,Metropolitana,Metropolitana
+C0409,Empresa,Ñuble,Sur
+C0410,Persona,Maule,Centro
+C0411,Persona,Biobío,Sur
+C0412,Persona,O'Higgins,Centro
+C0413,Persona,Los Lagos,Sur
+C0414,Persona,Antofagasta,Norte
+C0415,Persona,Metropolitana,Metropolitana
+C0416,Persona,La Araucanía,Sur
+C0417,Persona,Metropolitana,Metropolitana
+C0418,Persona,Maule,Centro
+C0419,Empresa,Metropolitana,Metropolitana
+C0420,Persona,Metropolitana,Metropolitana

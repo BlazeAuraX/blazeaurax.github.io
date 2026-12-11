@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API de mesa de ayuda · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css">
+  <style>
+    .dos { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+    @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+    .tickets td:first-child { color: var(--text-secondary); }
+    .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+    .acciones button { padding: 3px 9px; font-size: 0.82rem; }
+    #registro { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 620px; overflow: auto; }
+    #registro li { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    #registro code { font-weight: 600; overflow-wrap: anywhere; }
+    #registro pre { margin: 6px 0 0; font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); }
+    .codigo { font-family: ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: las rutas y reglas de la API en Node.js corren aquí en JavaScript, sin servidor. Cada acción muestra la llamada HTTP y la respuesta JSON que daría la API real.</span>
+    <a href="../README.md" data-codigo="02-api-tickets/">Ver código</a>
+  </div>
+  <main>
+    <h1>API de mesa de ayuda</h1>
+    <p class="bajada">Crea tickets, fíltralos y cambia su estado. La API solo permite transiciones válidas
+      (abierto → en progreso → resuelto, con reaperturas) y responde <b>409</b> si intentas otra.</p>
+
+    <section class="kpis" id="kpis" aria-label="Métricas (GET /metricas)"></section>
+
+    <div class="dos">
+      <div>
+        <form class="tarjeta fila" id="crear" style="margin-bottom:16px">
+          <label style="flex:1 1 220px">Título<input id="titulo" placeholder="No funciona la impresora" maxlength="120"></label>
+          <label>Prioridad<select id="prioridad"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select></label>
+          <button class="primario">POST /tickets</button>
+        </form>
+        <section class="tarjeta">
+          <div class="fila" style="margin-bottom:8px">
+            <h2 style="margin:0 auto 0 0">Tickets</h2>
+            <label>Estado<select id="f-estado"><option value="">Todos</option><option value="abierto">Abierto</option><option value="en_progreso">En progreso</option><option value="resuelto">Resuelto</option></select></label>
+            <label>Prioridad<select id="f-prioridad"><option value="">Todas</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></label>
+          </div>
+          <div class="tabla"><table class="tickets">
+            <thead><tr><th>#</th><th>Título</th><th>Prioridad</th><th>Estado</th><th>Cambiar a</th></tr></thead>
+            <tbody id="lista"></tbody>
+          </table></div>
+          <p class="pista">Los botones grises son transiciones que la API rechaza: pruébalos para ver el error 409.</p>
+        </section>
+      </div>
+      <section class="tarjeta">
+        <div class="fila" style="margin-bottom:8px"><h2 style="margin:0 auto 0 0">Registro HTTP</h2><button id="reiniciar" type="button">Reiniciar datos</button></div>
+        <ol id="registro" aria-live="polite"></ol>
+      </section>
+    </div>
+  </main>
+  <script src="../../sitio/datos.js"></script>
+  <script src="../../sitio/aviso-demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

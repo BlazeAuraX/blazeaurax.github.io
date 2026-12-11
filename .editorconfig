@@ -1,0 +1,25 @@
+# Formato común para cualquier editor: https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{py,java,cs,php}]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Convenciones de nombres de C# (se aplican al compilar con EnforceCodeStyleInBuild).
+[*.cs]
+dotnet_naming_rule.tipos_pascal.symbols = tipos
+dotnet_naming_rule.tipos_pascal.style = pascal
+dotnet_naming_rule.tipos_pascal.severity = warning
+dotnet_naming_symbols.tipos.applicable_kinds = class, struct, interface, enum, method, property
+dotnet_naming_style.pascal.capitalization = pascal_case
+csharp_style_namespace_declarations = file_scoped:warning

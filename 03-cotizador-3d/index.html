@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotizador de impresión 3D · Novaion Forge</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="cotizador.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell brand">
+    <span class="mark" aria-hidden="true">N</span><span>Novaion <strong>Forge</strong></span>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Cotizador de impresión 3D</h1>
+      <p>Estima cuánto cuesta fabricar una pieza y define un precio con tu margen.</p>
+    </div>
+    <div class="layout">
+      <form id="quote-form" class="card inputs">
+        <div class="card-head"><h2>Datos de la pieza</h2><button type="reset" class="text-button">Restablecer ejemplo</button></div>
+        <label class="wide">Nombre de la pieza<input name="pieza" maxlength="80" value="Deck box Commander" required></label>
+        <fieldset>
+          <legend>Impresión</legend>
+          <div class="fields">
+            <label>Filamento utilizado <span>g</span><input name="gramos" type="number" min="0" max="100000" step="0.1" value="165" required></label>
+            <label>Duración <span>h decimales</span><input name="horas" type="number" min="0" max="1000" step="0.01" value="6.5" required></label>
+            <label>Precio del filamento <span>CLP/kg</span><input name="filamento" type="number" min="0" max="1000000" step="1" value="14000" required></label>
+            <label>Potencia media <span>W</span><input name="potencia" type="number" min="0" max="10000" step="1" value="120" required></label>
+            <label>Tarifa eléctrica <span>CLP/kWh</span><input name="tarifa" type="number" min="0" max="100000" step="0.01" value="233.29" required></label>
+            <label>Uso de la impresora <span>CLP/h</span><input name="maquina" type="number" min="0" max="1000000" step="1" value="600" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Venta</legend>
+          <div class="fields">
+            <label>Otros costos <span>CLP</span><input name="extras" type="number" min="0" max="10000000" step="1" value="1200" required></label>
+            <label>Margen sobre venta <span>%</span><input name="margen" type="number" min="0" max="95" step="0.1" value="35" required></label>
+          </div>
+        </fieldset>
+        <small>Usa el peso y el tiempo estimados por tu laminador. Incluye soportes y purgas en el peso cuando corresponda.</small>
+      </form>
+      <section class="card summary" aria-labelledby="summary-title">
+        <div class="summary-top">
+          <h2 id="summary-title">Precio sugerido</h2>
+          <output id="precio" form="quote-form" aria-live="polite"></output>
+          <p id="pieza"></p>
+        </div>
+        <div class="summary-body">
+          <h3>Desglose de costos</h3>
+          <dl>
+            <div><dt>Filamento</dt><dd id="material"></dd></div>
+            <div><dt>Electricidad</dt><dd id="energia"></dd></div>
+            <div><dt>Uso de impresora</dt><dd id="equipo"></dd></div>
+            <div><dt>Otros costos</dt><dd id="adicionales"></dd></div>
+            <div class="total"><dt>Costo total</dt><dd id="costo"></dd></div>
+            <div><dt>Ganancia estimada</dt><dd id="ganancia"></dd></div>
+          </dl>
+          <p id="estado" role="status">Valores estimados en CLP, sin impuestos ni envío.</p>
+          <button type="button" id="descargar">Descargar cotización CSV <span aria-hidden="true">↓</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

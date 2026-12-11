@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero de ventas · Tienda de impresión 3D</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="datos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="viz-root">
+    <header class="encabezado">
+      <div>
+        <h1>Tablero de ventas</h1>
+        <p class="sub">Tienda de impresión 3D · datos ficticios generados para demostración · cifras netas en CLP</p>
+      </div>
+      <form class="filtros" id="filtros" aria-label="Filtros">
+        <div class="campo"><span id="etq-anio">Año</span><div class="segmentado" role="radiogroup" aria-labelledby="etq-anio">
+          <label><input type="radio" name="anio" value="2025" checked><span>2025</span></label>
+          <label><input type="radio" name="anio" value="2024"><span>2024</span></label>
+        </div></div>
+        <label class="combo">Canal
+          <select name="canal">
+            <option value="">Todos</option>
+            <option>Web</option>
+            <option>Tienda</option>
+            <option>Marketplace</option>
+          </select>
+        </label>
+      </form>
+    </header>
+
+    <section class="kpis" aria-label="Indicadores principales">
+      <article class="tile heroe"><h2>Venta neta</h2><p class="valor" id="k-venta"></p><p class="delta" id="d-venta"></p></article>
+      <article class="tile"><h2>Margen bruto</h2><p class="valor" id="k-margen"></p><p class="delta" id="d-margen"></p></article>
+      <article class="tile"><h2>Pedidos</h2><p class="valor" id="k-pedidos"></p><p class="delta" id="d-pedidos"></p></article>
+      <article class="tile"><h2>Ticket promedio</h2><p class="valor" id="k-ticket"></p><p class="delta" id="d-ticket"></p></article>
+      <article class="tile"><h2>Descuento sobre venta bruta</h2><p class="valor" id="k-desc"></p><p class="delta" id="d-desc"></p></article>
+    </section>
+
+    <section class="tarjeta">
+      <div class="tarjeta-cab">
+        <div><h2>Venta neta mensual</h2><p class="sub" id="sub-mensual"></p></div>
+        <ul class="leyenda" id="leyenda-mensual"></ul>
+      </div>
+      <div class="grafico" id="g-mensual"></div>
+      <details><summary>Ver tabla</summary><div id="t-mensual"></div></details>
+    </section>
+
+    <div class="fila">
+      <section class="tarjeta">
+        <h2>Venta por categoría</h2>
+        <p class="sub">Venta neta del año · pasa el cursor para ver el margen</p>
+        <div class="grafico" id="g-categoria"></div>
+      </section>
+      <section class="tarjeta">
+        <h2>Venta por macrozona</h2>
+        <p class="sub">Según la región del cliente</p>
+        <div class="grafico" id="g-macrozona"></div>
+      </section>
+    </div>
+
+    <section class="tarjeta">
+      <h2>Mezcla de canales</h2>
+      <p class="sub" id="sub-canales">Participación en la venta neta del año</p>
+      <div id="g-canales"></div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Productos con mayor venta</h2>
+      <div class="tabla-envoltura" id="t-productos"></div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Modelo de datos</h2>
+      <p class="sub">Modelo estrella en SQLite. La tabla de hechos guarda una línea por producto vendido en cada pedido.</p>
+      <div class="estrella" aria-label="Diagrama del modelo estrella">
+        <div class="dim d1"><b>dim_fecha</b><span>año · trimestre · mes · día</span></div>
+        <div class="dim d2"><b>dim_producto</b><span>SKU · nombre · categoría · costo</span></div>
+        <div class="hecho"><b>fact_ventas</b><span>pedido · cantidad · venta bruta · descuento · venta neta · costo</span></div>
+        <div class="dim d3"><b>dim_cliente</b><span>segmento · región · macrozona</span></div>
+        <div class="dim d4"><b>dim_canal</b><span>Web · Tienda · Marketplace</span></div>
+      </div>
+      <p class="sub" id="calidad"></p>
+    </section>
+  </main>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+</body>
+</html>

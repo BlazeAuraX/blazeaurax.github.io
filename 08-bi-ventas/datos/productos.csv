@@ -1,0 +1,17 @@
+sku,nombre,categoria,precio_lista_clp,costo_unitario_clp
+FIL-PLA-NEG,Filamento PLA 1 kg negro,Filamentos,14990,9800
+FIL-PLA-BLA,Filamento PLA 1 kg blanco,Filamentos,14990,9800
+FIL-PETG-1K,Filamento PETG 1 kg,Filamentos,17990,11900
+FIL-TPU-500,Filamento TPU 500 g,Filamentos,15990,10400
+FIL-SEDA-1K,Filamento PLA seda 1 kg,Filamentos,19990,12900
+REP-BOQ-04,"Boquillas 0,4 mm (pack 5)",Repuestos,4990,1900
+REP-CAMA-PEI,Cama PEI magnética,Repuestos,24990,13500
+REP-HOTEND,Hotend completo,Repuestos,32990,19800
+REP-CORREA,Correa GT2 5 m,Repuestos,5990,2600
+ACC-SECADOR,Secador de filamento,Accesorios,49990,31000
+ACC-ESPATULA,Kit de espátulas,Accesorios,6990,2900
+ACC-CAJA,Caja organizadora,Accesorios,9990,4800
+SRV-PIEZA,Pieza por encargo,Impresión por encargo,12990,5200
+SRV-PROTO,Prototipo funcional,Impresión por encargo,45990,18500
+IMP-BASICA,Impresora FDM básica,Impresoras,249990,198000
+IMP-MULTI,Impresora FDM multicolor,Impresoras,599990,489000
