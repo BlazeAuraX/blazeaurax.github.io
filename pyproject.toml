@@ -18,4 +18,4 @@ convention = "pep257"
 
 [tool.ruff.lint.isort]
 # Módulos propios de cada proyecto: van en su propio grupo, después de los externos.
-known-first-party = ["conciliar", "dominio", "etl", "main"]
+known-first-party = ["conciliar", "dominio", "energy_ml", "etl", "main"]

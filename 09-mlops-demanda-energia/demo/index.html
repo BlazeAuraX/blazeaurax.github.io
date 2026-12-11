@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pronóstico de demanda eléctrica con MLOps · demo</title>
+  <link rel="stylesheet" href="../../sitio/demo.css">
+  <style>
+    .pasos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; min-height: 24px; }
+    .flecha { color: var(--text-secondary); }
+    .kpi .estado { margin-top: 4px; }
+    .control { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; min-width: 220px; }
+    .control output { color: var(--acento-texto); font-variant-numeric: tabular-nums; }
+    input[type="range"] { padding: 0; accent-color: var(--series-1); }
+    .bitacora { margin: 0; max-height: 280px; overflow: auto; font: 0.82rem/1.5 ui-monospace, Consolas, monospace;
+      white-space: pre-wrap; color: var(--text-secondary); }
+    .seccion { margin-bottom: 16px; }
+    .resultado { margin: 12px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: la lógica de src/energy_ml (datos, variables, PSI y regla de promoción) y los pasos de los DAG se replican en JavaScript, con una regresión lineal.
+      El proyecto real corre en Docker con Airflow, MLflow, scikit-learn y FastAPI.</span>
+    <a href="../README.md" data-codigo="09-mlops-demanda-energia/">Ver código</a>
+  </div>
+  <main>
+    <h1>Pronóstico de demanda eléctrica con MLOps</h1>
+    <p class="bajada">Un modelo predice la demanda horaria de una región. Airflow lo entrena, MLflow guarda cada versión y marca
+      la que está en producción como <strong>@champion</strong>, y un monitoreo diario revisa si los datos cambiaron.
+      Si detecta drift, reentrena solo y promueve el nuevo modelo únicamente si mejora.</p>
+
+    <section class="tarjeta seccion" id="bloque-entreno">
+      <h2>1. Entrenamiento · DAG energy_demand_training</h2>
+      <div class="pasos" id="pasos-entreno"></div>
+      <p class="pista">Usa 2 años de datos horarios, prueba con los últimos 28 días y elige el candidato con menor error (MAE).</p>
+      <div class="tabla"><table><thead><tr><th>Candidato</th><th class="num">MAE (MW)</th><th class="num">RMSE (MW)</th>
+        <th class="num">MAPE</th><th></th></tr></thead><tbody id="candidatos"></tbody></table></div>
+      <p class="resultado" id="decision"></p>
+      <div class="fila" style="margin-top:12px">
+        <button class="primario" id="entrenar">Ejecutar entrenamiento</button>
+        <span class="estado-demo" id="estado-entreno" role="status"></span>
+      </div>
+    </section>
+
+    <section class="tarjeta seccion">
+      <h2>2. Monitoreo · DAG energy_demand_monitoring</h2>
+      <p class="pista">Simula cómo cambian los próximos 14 días y compara con el último mes de entrenamiento.
+        PSI mayor a 0,2 o MAE mayor a 60 MW disparan el reentrenamiento.</p>
+      <div class="fila" style="margin:12px 0">
+        <label class="control">Cambio de temperatura <output id="valor-temp"></output>
+          <input type="range" id="cambio-temp" min="-6" max="10" step="1" value="0"></label>
+        <label class="control">Cambio de demanda <output id="valor-demanda"></output>
+          <input type="range" id="cambio-demanda" min="-100" max="200" step="10" value="0"></label>
+        <button class="primario" id="monitorear">Ejecutar monitoreo</button>
+      </div>
+      <div class="fila" style="margin-bottom:12px">
+        <span class="pista">Escenarios:</span>
+        <button type="button" data-escenario="0,0">Normal</button>
+        <button type="button" data-escenario="3,0">Calor moderado (+3 °C)</button>
+        <button type="button" data-escenario="8,120">Ola de calor (+8 °C, +120 MW)</button>
+        <span class="estado-demo" id="estado-monitoreo" role="status"></span>
+      </div>
+      <div class="pasos" id="pasos-monitoreo"></div>
+      <div class="kpis" id="kpis-monitoreo"></div>
+      <p class="resultado" id="resultado-monitoreo"></p>
+    </section>
+
+    <div>
+      <section class="tarjeta seccion" id="bloque-registro">
+        <h2>3. Model Registry · MLflow</h2>
+        <div class="tabla"><table><thead><tr><th>Versión</th><th>Modelo</th><th class="num">MAE</th><th class="num">MAPE</th>
+          <th>Datos</th><th>Alias</th><th>Hora</th></tr></thead><tbody id="versiones"></tbody></table></div>
+        <div class="fila" style="margin-top:12px"><button type="button" id="reiniciar">Reiniciar demo</button></div>
+      </section>
+      <section class="tarjeta">
+        <h2>Logs de las ejecuciones</h2>
+        <pre class="bitacora" id="bitacora" aria-live="polite"></pre>
+      </section>
+    </div>
+  </main>
+  <script src="../../sitio/datos.js"></script>
+  <script src="../../sitio/aviso-demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -18,3 +18,4 @@ obj/
 /06-presupuesto-dotnet/tests/**/bin/
 /06-presupuesto-dotnet/tests/**/obj/
 /07-inventario-laravel-vue/backend/.phpunit.cache/
+/09-mlops-demanda-energia/data/*.csv

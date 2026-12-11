@@ -1,0 +1,16 @@
+# Paquete de ML del proyecto. El estilo se revisa con la configuración de la raíz.
+[project]
+name = "energy-ml"
+version = "1.0.0"
+description = "Pronóstico de demanda eléctrica con Airflow, MLflow y Docker"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn==1.10.0",
+    "mlflow-skinny==3.18.1",
+    "skops==0.16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

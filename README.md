@@ -4,7 +4,7 @@
 
 **[Ver el portafolio en línea: CV interactivo y demos](https://paulinavalenzuelas.github.io)**
 
-Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, modelar en SQL, construir APIs y presentar indicadores en tableros. Cada proyecto es independiente, usa datos ficticios y trae instrucciones para ejecutarlo.
+Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, modelar en SQL, construir APIs, presentar indicadores en tableros y llevar modelos de machine learning a producción. Cada proyecto es independiente, usa datos ficticios y trae instrucciones para ejecutarlo.
 
 ![Tablero de ventas](docs/capturas/tablero-bi.png)
 
@@ -12,6 +12,7 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 
 | Proyecto | Tecnologías | Qué muestra |
 | --- | --- | --- |
+| [Pronóstico de demanda eléctrica (MLOps)](09-mlops-demanda-energia/) | Python, scikit-learn, Airflow, MLflow, FastAPI, Docker | Pipelines de entrenamiento y monitoreo, Model Registry con alias champion, detección de drift y reentrenamiento automático. |
 | [Tablero de ventas (BI)](08-bi-ventas/) | Python, SQL, SQLite, JavaScript, DAX | ETL con validación, modelo estrella, vistas de KPI y tablero interactivo con comparación anual. |
 | [Conciliación bancaria](01-conciliacion/) | Python, SQL, SQLite | Validación de archivos, reglas de conciliación y trazabilidad de excepciones. |
 | [Seguimiento de SLA](04-sla-fastapi-react/) | Python, FastAPI, React, SQLite | API documentada, cálculo de plazos, filtros e indicadores de cumplimiento. |
@@ -31,6 +32,7 @@ Cada proyecto sigue la convención oficial de su lenguaje, documenta su código 
 
 | Proyecto | Convención de estilo | Documentación | Pruebas | Base de datos |
 | --- | --- | --- | --- | --- |
+| 09 MLOps | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 7 | No usa (MLflow guarda el registro) |
 | 08 Tablero BI | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 7 | Modelo estrella (desnormalizado a propósito, justificado) |
 | 01 Conciliación | PEP 8 (ruff) | Docstrings PEP 257 | unittest · 4 | 3FN |
 | 04 SLA | PEP 8 (ruff) · ESLint | Docstrings · JSDoc | unittest + TestClient · 6 | 3FN, con un plazo guardado a propósito |
@@ -44,7 +46,7 @@ Revisión de estilo desde la raíz: `ruff check .` para Python y `npx eslint .` 
 
 ## Requisitos
 
-Cada proyecto indica su versión. En resumen: Python 3.10+ (3.12 para el 04), Node.js 24+ (API de tickets) o 20+ (interfaces con Vite), JDK 17+, SDK de .NET 8 y PHP 8.2 con Composer 2.
+Cada proyecto indica su versión. En resumen: Python 3.10+ (3.12 para el 04), Node.js 24+ (API de tickets) o 20+ (interfaces con Vite), JDK 17+, SDK de .NET 8 y PHP 8.2 con Composer 2. El 09 corre con Docker Desktop.
 
 Los proyectos 01, 03, 05 y 08 no necesitan instalar paquetes.
 

@@ -17,9 +17,11 @@ window.CV = {
 
   // Etiquetas para el filtro de habilidades, agrupadas.
   grupos: [
-    { nombre: 'Datos y BI', habilidades: ['Power BI', 'Power Query', 'ETL', 'QlikView', 'Excel / VBA', 'Reportería'] },
+    { nombre: 'Datos y BI', habilidades: ['Power BI', 'Power Query', 'ETL', 'QlikView', 'Excel / VBA', 'Reportería',
+      'Machine Learning'] },
     { nombre: 'Programación', habilidades: ['Python', 'SQL', 'JavaScript', 'Vue', 'React', 'PHP / Laravel', 'Java', 'C# / .NET'] },
-    { nombre: 'Plataformas', habilidades: ['APIs REST', 'Docker', 'Git', 'ERP (SAP, Dynamics)', 'IA (Claude API)'] },
+    { nombre: 'Plataformas', habilidades: ['APIs REST', 'Docker', 'Git', 'MLOps (Airflow, MLflow)', 'ERP (SAP, Dynamics)',
+      'IA (Claude API)'] },
   ],
 
   experiencia: [
@@ -113,6 +115,12 @@ window.CV = {
 
   // detalle: para qué sirve (problema), cómo lo resuelve y qué muestra la demo.
   proyectos: [
+    { titulo: 'Pronóstico de demanda eléctrica (MLOps)', ruta: '09-mlops-demanda-energia/', demo: '09-mlops-demanda-energia/demo/index.html',
+      texto: 'Airflow y MLflow: entrenamiento, versiones de modelos, monitoreo de drift y reentrenamiento automático.',
+      detalle: ["Problema: un modelo de demanda eléctrica se entrena una vez y nadie nota cuando deja de acertar, por ejemplo con una ola de calor.",
+        "Solución: Airflow entrena y monitorea; MLflow registra cada experimento y marca el modelo en producción como @champion; si el PSI o el error superan el umbral, reentrena y promueve solo si mejora. API en FastAPI, todo en Docker.",
+        "Demo: simula una ola de calor y mira cómo detecta el drift y se reentrena."],
+      habilidades: ['Python', 'Machine Learning', 'MLOps (Airflow, MLflow)', 'Docker', 'APIs REST'] },
     { titulo: 'Tablero de ventas (BI)', ruta: '08-bi-ventas/', demo: '08-bi-ventas/dashboard/index.html',
       texto: 'ETL con validación, modelo estrella, KPI en SQL, tablero interactivo y medidas DAX.',
       detalle: ["Problema: la gerencia recibe ventas de 3 canales en planillas con errores y duplicados, y no sabe qué canal, zona o producto explica el crecimiento.",
