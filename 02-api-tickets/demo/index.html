@@ -11,6 +11,7 @@
     .tickets td:first-child { color: var(--text-secondary); }
     .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
     .acciones button { padding: 3px 9px; font-size: 0.82rem; }
+    .acciones button.bloqueada { color: var(--texto-2, #666); border-style: dashed; }
     #registro { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 620px; overflow: auto; }
     #registro li { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
     #registro code { font-weight: 600; overflow-wrap: anywhere; }
@@ -45,10 +46,10 @@
             <label>Prioridad<select id="f-prioridad"><option value="">Todas</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></label>
           </div>
           <div class="tabla"><table class="tickets">
-            <thead><tr><th>#</th><th>Título</th><th>Prioridad</th><th>Estado</th><th>Cambiar a</th></tr></thead>
+            <thead><tr><th>#</th><th>Título</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr></thead>
             <tbody id="lista"></tbody>
           </table></div>
-          <p class="pista">Los botones grises son transiciones que la API rechaza: pruébalos para ver el error 409.</p>
+          <p class="pista">Flujo: <b>Tomar</b> → <b>Resolver</b>; un ticket en progreso se puede <b>devolver a la cola</b> y uno resuelto se puede <b>reabrir</b>. Los botones con 🔒 son cambios que la API rechaza: pruébalos para ver el error 409 en el registro.</p>
         </section>
       </div>
       <section class="tarjeta">

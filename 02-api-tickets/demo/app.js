@@ -10,6 +10,17 @@ const transiciones = {
 const nombres = { abierto: 'Abierto', en_progreso: 'En progreso', resuelto: 'Resuelto', alta: 'Alta', media: 'Media', baja: 'Baja' };
 const CLAVE = 'demo-tickets-v1';
 
+// Cada cambio de estado se muestra como la acción que hace el equipo de soporte.
+// Las bloqueadas explican por qué la API las rechaza con 409.
+const ACCIONES = {
+  'abierto>en_progreso': { texto: '▶ Tomar', ayuda: 'Un técnico empieza a trabajar en el ticket' },
+  'abierto>resuelto': { texto: 'Resolver', ayuda: 'Bloqueado: primero alguien debe tomar el ticket (la API responde 409)' },
+  'en_progreso>resuelto': { texto: '✓ Resolver', ayuda: 'El problema quedó solucionado' },
+  'en_progreso>abierto': { texto: '↩ Devolver a la cola', ayuda: 'El técnico lo suelta (espera al usuario, se reasigna) y vuelve a la cola' },
+  'resuelto>abierto': { texto: '↻ Reabrir', ayuda: 'El problema volvió: el ticket vuelve a la cola' },
+  'resuelto>en_progreso': { texto: 'Retomar', ayuda: 'Bloqueado: un ticket resuelto primero se reabre (la API responde 409)' },
+};
+
 const ahoraSql = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
 
 function semilla() {
@@ -124,7 +135,8 @@ function render() {
     <td><span class="estado ${tono[t.estado]}">${nombres[t.estado]}</span></td>
     <td class="acciones">${estados.filter(e => e !== t.estado).map(e => {
       const valida = transiciones[t.estado].includes(e);
-      return `<button type="button" data-id="${t.id}" data-estado="${e}" ${valida ? 'class="primario"' : `title="La API responde 409"`}>${nombres[e]}</button>`;
+      const accion = ACCIONES[t.estado + '>' + e];
+      return `<button type="button" data-id="${t.id}" data-estado="${e}" title="${accion.ayuda}" ${valida ? 'class="primario"' : 'class="bloqueada"'}>${valida ? '' : '🔒 '}${accion.texto}</button>`;
     }).join('')}</td></tr>`).join('') : '<tr><td colspan="5">No hay tickets con este filtro.</td></tr>';
 }
 
