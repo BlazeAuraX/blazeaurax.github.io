@@ -25,15 +25,16 @@
           <button class="primario" id="procesar">Procesar lote</button>
           <button id="ejemplo" type="button">Restaurar ejemplo</button>
         </div>
+        <p class="estado-demo" id="estado" role="status"></p>
         <p class="error" id="error" role="alert"></p>
       </section>
       <section>
         <div class="kpis" id="kpis"></div>
-        <div class="tarjeta" style="margin-bottom:16px">
+        <div class="tarjeta" id="bloque-aprobados" style="margin-bottom:16px">
           <h2>Salida · cotizaciones.csv</h2>
           <div class="tabla"><table><thead><tr><th>Pedido</th><th>Zona</th><th class="num">Peso kg</th><th class="num">Kilos cobrados</th><th class="num">Precio CLP</th></tr></thead><tbody id="aprobados"></tbody></table></div>
         </div>
-        <div class="tarjeta">
+        <div class="tarjeta" id="bloque-rechazados">
           <h2>Salida · rechazados.csv</h2>
           <div class="tabla"><table><thead><tr><th class="num">Línea</th><th>Motivo</th></tr></thead><tbody id="rechazados"></tbody></table></div>
         </div>
@@ -66,8 +67,9 @@
       return { codigo, zona, gramos, texto };
     }
 
-    function procesar() {
+    function procesar(avisar = true) {
       $('error').textContent = '';
+      $('estado').textContent = '';
       const lineas = $('entrada').value.replace(/^﻿/, '').split(/\r?\n/);
       if (lineas[0].trim() !== 'pedido;zona;peso_kg') {
         $('error').textContent = 'Encabezado esperado: pedido;zona;peso_kg';
@@ -94,12 +96,21 @@
         || '<tr><td colspan="5">Sin pedidos válidos.</td></tr>';
       $('rechazados').innerHTML = rechazados.map(r => `<tr><td class="num">${r.linea}</td><td><span class="estado malo">✕ ${esc(r.motivo)}</span></td></tr>`).join('')
         || '<tr><td colspan="2">Sin rechazos.</td></tr>';
+      if (avisar) marcarActualizado($('estado'), `Lote procesado: ${aprobados.length} cotizados, ${rechazados.length} rechazados`, [$('kpis'), $('bloque-aprobados'), $('bloque-rechazados')]);
     }
 
+    const actualizarRestaurar = () => { $('ejemplo').disabled = $('entrada').value === EJEMPLO; };
+    let espera;
+    $('entrada').addEventListener('input', () => {
+      actualizarRestaurar();
+      clearTimeout(espera);
+      espera = setTimeout(procesar, 400); // recalcula al dejar de escribir
+    });
     $('entrada').value = EJEMPLO;
-    $('procesar').addEventListener('click', procesar);
-    $('ejemplo').addEventListener('click', () => { $('entrada').value = EJEMPLO; procesar(); });
-    procesar();
+    actualizarRestaurar();
+    $('procesar').addEventListener('click', () => procesar());
+    $('ejemplo').addEventListener('click', () => { $('entrada').value = EJEMPLO; actualizarRestaurar(); procesar(); });
+    procesar(false);
   </script>
 </body>
 </html>

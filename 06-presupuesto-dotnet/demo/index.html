@@ -27,7 +27,7 @@
 
     <div class="kpis" id="kpis"></div>
 
-    <section class="tarjeta" style="margin-bottom:16px">
+    <section class="tarjeta" id="bloque-centros" style="margin-bottom:16px">
       <div class="fila" style="margin-bottom:8px"><h2 style="margin:0 auto 0 0">Centros de costo</h2>
         <button type="button" id="agregar">Agregar centro</button><button type="button" id="ejemplo">Restaurar ejemplo</button></div>
       <div class="tabla"><table>
@@ -36,6 +36,7 @@
         <tbody id="centros"></tbody>
       </table></div>
       <p class="pista">La línea vertical de cada barra marca el 90% del presupuesto.</p>
+      <p class="estado-demo" id="estado" role="status"></p>
       <div id="errores" class="error" role="alert"></div>
     </section>
 
@@ -93,6 +94,8 @@
     }
 
     function recalcular() {
+      // "Restaurar ejemplo" solo se activa si cambiaste algo.
+      $('ejemplo').disabled = JSON.stringify(filas.map(f => ({ ...f, presupuesto: Number(f.presupuesto), gastado: Number(f.gastado), comprometido: Number(f.comprometido) }))) === JSON.stringify(EJEMPLO);
       const entradas = filas.map(f => ({ ...f, presupuesto: Number(f.presupuesto), gastado: Number(f.gastado), comprometido: Number(f.comprometido) }));
       const r = evaluar(entradas);
       $('json').textContent = 'POST /api/presupuesto/evaluar\n' + JSON.stringify(entradas, null, 2) +
@@ -133,8 +136,16 @@
       filas.splice(Number(i), 1);
       dibujarTabla();
     });
-    $('agregar').addEventListener('click', () => { filas.push({ centro: 'Nuevo centro', presupuesto: 300000, gastado: 0, comprometido: 0 }); dibujarTabla(); });
-    $('ejemplo').addEventListener('click', () => { filas = structuredClone(EJEMPLO); dibujarTabla(); });
+    $('agregar').addEventListener('click', () => {
+      filas.push({ centro: 'Centro ' + (filas.length + 1), presupuesto: 300000, gastado: 0, comprometido: 0 });
+      dibujarTabla();
+      marcarActualizado($('estado'), 'Centro agregado: edita su nombre y montos', [$('bloque-centros')]);
+    });
+    $('ejemplo').addEventListener('click', () => {
+      filas = structuredClone(EJEMPLO);
+      dibujarTabla();
+      marcarActualizado($('estado'), 'Ejemplo restaurado', [$('kpis'), $('bloque-centros')]);
+    });
     dibujarTabla();
   </script>
 </body>

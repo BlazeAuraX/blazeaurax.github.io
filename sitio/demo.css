@@ -106,3 +106,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .demo-aviso span { flex: 1 1 320px; color: var(--text-secondary); }
 .demo-aviso a { color: var(--acento-texto); font-weight: 600; text-decoration: none; }
 .demo-aviso a:hover { text-decoration: underline; }
+
+/* Confirmación visible al recalcular: mensaje con hora y un destello en los resultados. */
+.estado-demo { color: var(--bueno); font-weight: 600; font-size: 0.9rem; }
+@keyframes destello {
+  from { box-shadow: 0 0 0 3px var(--series-1); }
+  to { box-shadow: 0 0 0 3px transparent; }
+}
+.destello { animation: destello 1s ease-out; }
+@media (prefers-reduced-motion: reduce) { .destello { animation: none; } }

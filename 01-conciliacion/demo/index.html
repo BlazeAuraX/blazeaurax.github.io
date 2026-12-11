@@ -24,11 +24,12 @@
     <div class="fila" style="margin-bottom:16px">
       <button class="primario" id="conciliar">Conciliar</button>
       <button type="button" id="ejemplo">Restaurar ejemplo</button>
+      <span class="estado-demo" id="estado" role="status"></span>
       <span class="error" id="error" role="alert"></span>
     </div>
 
     <div class="kpis" id="kpis"></div>
-    <section class="tarjeta" style="margin-bottom:16px">
+    <section class="tarjeta" id="bloque-detalle" style="margin-bottom:16px">
       <h2>Detalle (vista conciliacion)</h2>
       <div class="tabla"><table><thead><tr><th>Referencia</th><th>Fecha banco</th><th>Fecha contable</th>
         <th class="num">Banco</th><th class="num">Contabilidad</th><th class="num">Diferencia</th><th>Estado</th></tr></thead>
@@ -87,8 +88,9 @@
       SOLO_CONTABILIDAD: ['alerta', '! Solo en contabilidad'],
     };
 
-    function conciliar() {
+    function conciliar(avisar = true) {
       $('error').textContent = '';
+      $('estado').textContent = '';
       let b, c;
       try { b = leer($('banco').value, 'banco'); c = leer($('contabilidad').value, 'contabilidad'); }
       catch (error) { $('error').textContent = error.message; return; }
@@ -114,12 +116,25 @@
       }).join('') || '<tr><td colspan="7">Sin movimientos válidos.</td></tr>';
       $('rechazados').innerHTML = rechazados.map(r => `<tr><td>${r.origen}</td><td class="num">${r.linea}</td>
         <td>${esc(r.referencia || '—')}</td><td>${esc(r.motivo)}</td></tr>`).join('') || '<tr><td colspan="4">Sin rechazos.</td></tr>';
+      if (avisar) marcarActualizado($('estado'), `Conciliadas ${filas.length} referencias, ${rechazados.length} filas rechazadas`, [$('kpis'), $('bloque-detalle')]);
     }
 
-    const restaurar = () => { $('banco').value = EJEMPLO.banco; $('contabilidad').value = EJEMPLO.contabilidad; conciliar(); };
-    $('conciliar').addEventListener('click', conciliar);
+    // "Restaurar ejemplo" solo se activa si cambiaste algún archivo.
+    const actualizarRestaurar = () => {
+      $('ejemplo').disabled = $('banco').value === EJEMPLO.banco && $('contabilidad').value === EJEMPLO.contabilidad;
+    };
+    const restaurar = () => { $('banco').value = EJEMPLO.banco; $('contabilidad').value = EJEMPLO.contabilidad; actualizarRestaurar(); conciliar(); };
+    let espera;
+    ['banco', 'contabilidad'].forEach(id => $(id).addEventListener('input', () => {
+      actualizarRestaurar();
+      clearTimeout(espera);
+      espera = setTimeout(conciliar, 400); // recalcula al dejar de escribir
+    }));
+    $('conciliar').addEventListener('click', () => conciliar());
     $('ejemplo').addEventListener('click', restaurar);
-    restaurar();
+    $('banco').value = EJEMPLO.banco; $('contabilidad').value = EJEMPLO.contabilidad;
+    actualizarRestaurar();
+    conciliar(false);
   </script>
 </body>
 </html>
