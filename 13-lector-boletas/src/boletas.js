@@ -240,6 +240,12 @@ export function validar(doc, { hoy = new Date().toISOString().slice(0, 10), regi
     if (doc.neto + doc.iva !== doc.total) agregar('total', 'error', `Neto + IVA es ${pesos(doc.neto + doc.iva)}, pero el total dice ${pesos(doc.total)}.`);
     else if (Math.abs(Math.round(doc.neto * TASA_IVA) - doc.iva) > 1) agregar('iva', 'alerta', `El IVA no es el 19 % del neto (debería ser ${pesos(Math.round(doc.neto * TASA_IVA))}).`);
     else agregar('total', 'ok', 'Neto + IVA = total, con IVA del 19 %.');
+  } else if (doc.iva != null) {
+    // Sin neto, el IVA se compara con el que corresponde al total.
+    const esperado = desglose({ total: doc.total }).iva;
+    if (doc.iva >= doc.total) agregar('iva', 'error', `El IVA (${pesos(doc.iva)}) no puede ser mayor que el total; debería ser cerca de ${pesos(esperado)}.`);
+    else if (Math.abs(esperado - doc.iva) > 1) agregar('iva', 'alerta', `El IVA no calza con el total: debería ser cerca de ${pesos(esperado)}. Revisa la imagen.`);
+    if (doc.tipo === 'factura') agregar('neto', 'alerta', 'Falta el neto de la factura.');
   } else if (doc.tipo === 'factura') {
     agregar('iva', 'alerta', 'La factura debería detallar neto e IVA para usar el crédito fiscal.');
   }

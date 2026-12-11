@@ -74,3 +74,4 @@ th { color: var(--texto-2); font-size: .78rem; font-weight: 600; }
 .badge.boleta { color: var(--acento); background: var(--acento-f); }
 .badge.factura { color: var(--factura); background: var(--factura-f); }
 .badge.alerta { color: var(--alerta); background: var(--alerta-f); }
+.listo { color: var(--bueno); font-weight: 600; background: var(--bueno-f); padding: 10px 12px; border-radius: 8px; }

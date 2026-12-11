@@ -107,6 +107,14 @@ El IVA de esta boleta es $89`;
   assert.equal(leerFecha('05 DIC 2026'), '2026-12-05');
 });
 
+test('sin neto, un IVA mal leído se detecta comparándolo con el total', () => {
+  const base = { tipo: 'boleta', rut: '76.161.374-K', folio: 1, fecha: '2026-08-28', items: [], neto: null, total: 558 };
+  const nivelIva = (iva) => validar({ ...base, iva }, { hoy: HOY }).find(x => x.campo === 'iva')?.nivel;
+  assert.equal(nivelIva(853), 'error');
+  assert.equal(nivelIva(70), 'alerta');
+  assert.equal(nivelIva(89), undefined);
+});
+
 test('extrae una factura y valida que los productos sumen el neto', () => {
   const doc = extraer(FACTURA);
   assert.equal(doc.tipo, 'factura');

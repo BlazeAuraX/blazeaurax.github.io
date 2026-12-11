@@ -1,6 +1,6 @@
 // Interfaz del lector de boletas: lee la imagen con Tesseract.js (OCR en el navegador),
 // extrae y valida los datos con src/boletas.js y guarda el registro en localStorage.
-import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js?v=3';
+import { aCsv, desglose, estado, extraer, leerRut, monto, pesos, validar } from '../src/boletas.js?v=4';
 
 const TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js';
 const CLAVE = 'demo-boletas-v1';
@@ -145,9 +145,15 @@ form.addEventListener('submit', (e) => {
   const { doc, v } = revisar();
   if (estado(v) === 'error') return;
   guardarRegistro([...leerRegistro(), { ...doc, id: Date.now(), estado: estado(v) }]);
-  $('mensaje').textContent = '✓ Guardado en el registro.';
   pintarRegistro();
-  revisar();
+  // Deja todo listo para el siguiente documento.
+  form.hidden = true;
+  form.reset();
+  items = [];
+  for (const id of ['vista', 'detalle-ocr', 'progreso']) $(id).hidden = true;
+  $('sin-datos').hidden = false;
+  $('sin-datos').className = 'listo';
+  $('sin-datos').textContent = `✓ ${doc.tipo === 'factura' ? 'Factura guardada' : 'Boleta guardada'} en el registro. Elige otra imagen para seguir.`;
 });
 
 // ---- Registro ----
