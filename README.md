@@ -1,5 +1,7 @@
 # Paulina Valenzuela · Portafolio de datos y desarrollo
 
+[![Pruebas](https://github.com/PaulinaValenzuelaS/PaulinaValenzuelaS.github.io/actions/workflows/pruebas.yml/badge.svg)](https://github.com/PaulinaValenzuelaS/PaulinaValenzuelaS.github.io/actions/workflows/pruebas.yml)
+
 **Analista de Datos · Desarrolladora Full Stack** · [LinkedIn](https://www.linkedin.com/in/pauvalenzuelas) · [CV en PDF](docs/CV_Paulina_Valenzuela_Silva.pdf)
 
 **[Ver el portafolio en línea: CV interactivo y demos](https://paulinavalenzuelas.github.io)**
@@ -28,7 +30,7 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 
 ## Calidad del código
 
-Cada proyecto sigue la convención oficial de su lenguaje, documenta su código con el formato estándar y tiene pruebas automáticas. El README de cada uno explica cómo ejecutarlas y, si usa base de datos, muestra el diagrama y analiza la normalización.
+Cada proyecto sigue la convención oficial de su lenguaje, documenta su código con el formato estándar y tiene pruebas automáticas. GitHub Actions las ejecuta, junto con las revisiones de estilo, en cada cambio ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)). El README de cada uno explica cómo ejecutarlas y, si usa base de datos, muestra el diagrama y analiza la normalización.
 
 | Proyecto | Convención de estilo | Documentación | Pruebas | Base de datos |
 | --- | --- | --- | --- | --- |

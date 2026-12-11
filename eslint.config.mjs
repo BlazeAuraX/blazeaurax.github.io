@@ -20,7 +20,11 @@ export default [
   {
     // Archivos clásicos (no módulos) que comparten variables globales entre sí.
     files: ['sitio/*.js', '03-cotizador-3d/*.js', '08-bi-ventas/dashboard/*.js', '**/demo/app.js'],
-    languageOptions: { sourceType: 'script' },
+    languageOptions: {
+      sourceType: 'script',
+      // Función compartida de sitio/aviso-demo.js que usan las demos.
+      globals: { marcarActualizado: 'readonly' },
+    },
   },
   {
     // Código que corre en Node.js.

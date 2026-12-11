@@ -5,7 +5,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const tooltip = document.getElementById('tooltip');
 const hoy = new Date();
-const estado = { habilidad: null, cargo: 0 };
+const estado = { habilidad: null, cargo: 0, girados: new Set() };
 
 const $ = id => document.getElementById(id);
 const entero = new Intl.NumberFormat('es-CL');
@@ -174,22 +174,54 @@ function renderCifras() {
     `<article class="cifra"><strong>${escapar(c.valor)}</strong><span>${escapar(c.texto)}</span><small>${escapar(c.fuente)}</small></article>`).join('');
 }
 
+/**
+ * Dibuja las tarjetas de proyecto. Cada una tiene dos caras: el frente con título,
+ * descripción breve y tecnologías; el reverso con el problema, la solución y qué probar.
+ * El botón de giro usa aria-expanded y la cara oculta queda fuera del foco (inert).
+ */
 function renderProyectos() {
-  $('lista-proyectos').innerHTML = CV.proyectos.map(p => {
+  const enlaceCodigo = p => CV.enlaces.repo ? CV.enlaces.repo.replace(/\/$/, '') + '/tree/main/' + p.ruta : p.ruta + 'README.md';
+  $('lista-proyectos').innerHTML = CV.proyectos.map((p, n) => {
     const usa = !estado.habilidad || p.habilidades.includes(estado.habilidad);
-    return `<article class="proyecto${usa ? '' : ' apagado'}">
-      <h3>${escapar(p.titulo)}</h3>
-      ${p.detalle ? `<p class="problema"><b>El problema:</b> ${escapar(p.detalle[0].replace(/^Problema:\s*/, ''))}</p>` : ''}
-      <p>${escapar(p.texto)}</p>
-      ${p.detalle ? `<details class="detalle"><summary>¿Cómo lo resuelve?</summary><ul>${p.detalle.slice(1).map(linea => {
-        const [rotulo, ...resto] = linea.split(': ');
-        return resto.length ? `<li><b>${escapar(rotulo)}:</b> ${escapar(resto.join(': '))}</li>` : `<li>${escapar(linea)}</li>`;
-      }).join('')}</ul></details>` : ''}
-      <ul class="etiquetas">${p.habilidades.map(h => `<li class="${h === estado.habilidad ? 'activa' : ''}">${escapar(h)}</li>`).join('')}</ul>
-      <div class="enlaces"><a href="${CV.enlaces.repo ? CV.enlaces.repo.replace(/\/$/, '') + '/tree/main/' + p.ruta : p.ruta + 'README.md'}">Código y detalle</a>${p.demo ? `<a href="${p.demo}">Ver demo</a>` : ''}</div>
+    const girada = estado.girados.has(n);
+    const numero = String(n + 1).padStart(2, '0');
+    const filas = (p.detalle || []).map(linea => {
+      const [rotulo, ...resto] = linea.split(': ');
+      return resto.length ? `<dt>${escapar(rotulo)}</dt><dd>${escapar(resto.join(': '))}</dd>` : `<dd>${escapar(linea)}</dd>`;
+    }).join('');
+    return `<article class="proyecto-giro${usa ? '' : ' apagado'}${girada ? ' girada' : ''}" aria-label="${escapar(p.titulo)}">
+      <div class="proyecto cara frente" ${girada ? 'inert' : ''}>
+        <div class="cabeza"><span class="numero">${numero}</span><span class="tec">${escapar(p.habilidades[0])}</span></div>
+        <h3>${escapar(p.titulo)}</h3>
+        <p>${escapar(p.texto)}</p>
+        <ul class="etiquetas">${p.habilidades.map(h => `<li class="${h === estado.habilidad ? 'activa' : ''}">${escapar(h)}</li>`).join('')}</ul>
+        <div class="pie">${p.demo ? `<a class="demo" href="${p.demo}">Probar demo →</a>` : ''}
+          <button type="button" class="girar" data-girar="${n}" aria-expanded="${girada}">↻ ¿Qué resuelve?</button></div>
+      </div>
+      <div class="proyecto cara reverso" ${girada ? '' : 'inert'}>
+        <h3>${escapar(p.titulo)}</h3>
+        <dl>${filas}</dl>
+        <div class="pie">${p.demo ? `<a class="demo" href="${p.demo}">Probar demo →</a>` : ''}<a href="${enlaceCodigo(p)}">Código</a>
+          <button type="button" class="girar" data-girar="${n}" aria-expanded="${girada}">↩ Volver</button></div>
+      </div>
     </article>`;
   }).join('');
 }
+
+// Gira la tarjeta sin volver a dibujar la lista, para que se vea la animación.
+$('lista-proyectos').addEventListener('click', evento => {
+  const boton = evento.target.closest('[data-girar]');
+  if (!boton) return;
+  const n = Number(boton.dataset.girar);
+  const tarjeta = boton.closest('.proyecto-giro');
+  const girada = !estado.girados.has(n);
+  if (girada) estado.girados.add(n); else estado.girados.delete(n);
+  tarjeta.classList.toggle('girada', girada);
+  tarjeta.querySelector('.frente').inert = girada;
+  tarjeta.querySelector('.reverso').inert = !girada;
+  tarjeta.querySelectorAll('[data-girar]').forEach(b => b.setAttribute('aria-expanded', girada));
+  tarjeta.querySelector(girada ? '.reverso .girar' : '.frente .girar').focus({ preventScroll: true });
+});
 
 function renderFormacion() {
   const cursos = CV.formacion.filter(f => f.horas).sort((a, b) => b.horas - a.horas);

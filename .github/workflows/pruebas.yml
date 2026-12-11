@@ -1,0 +1,108 @@
+# Corre las pruebas y las revisiones de estilo de los 9 proyectos en cada cambio.
+# Cada lenguaje tiene su propio trabajo, así un fallo indica de inmediato dónde está.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (01, 04, 08, 09)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: |
+          pip install ruff
+          pip install -r 04-sla-fastapi-react/backend/requirements-dev.txt
+          pip install -e 09-mlops-demanda-energia
+      - name: Estilo (ruff, PEP 8 y PEP 257)
+        run: ruff check .
+      - name: 01 Conciliación
+        working-directory: 01-conciliacion
+        run: python -m unittest -v
+      - name: 04 SLA (API FastAPI)
+        working-directory: 04-sla-fastapi-react/backend
+        run: python -m unittest -v
+      - name: 08 Tablero BI (ETL)
+        working-directory: 08-bi-ventas
+        run: python -m unittest -v
+      - name: 09 MLOps (pipeline de ML)
+        working-directory: 09-mlops-demanda-energia
+        run: python -m unittest -v
+
+  javascript:
+    name: JavaScript (02, 03 y demos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Instalar ESLint
+        run: npm install --no-save --no-package-lock eslint@10 @eslint/js globals
+      - name: Estilo (ESLint)
+        run: npx eslint .
+      - name: 02 API de tickets
+        run: node --test 02-api-tickets/tests/server.test.mjs
+      - name: 03 Cotizador 3D
+        run: node --test 03-cotizador-3d/tests/cotizador.test.mjs
+
+  java:
+    name: Java (05)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Javadoc y JUnit 5
+        working-directory: 05-tarifas-java
+        run: mvn -B test
+
+  dotnet:
+    name: C# / .NET (06)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Compilar sin advertencias
+        working-directory: 06-presupuesto-dotnet
+        run: dotnet build -warnaserror
+      - name: xUnit
+        working-directory: 06-presupuesto-dotnet
+        run: dotnet test tests/Presupuesto.Tests
+
+  php:
+    name: PHP / Laravel (07)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07-inventario-laravel-vue/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite
+          tools: composer
+      - name: Instalar dependencias
+        run: composer install --no-interaction --no-progress
+      - name: Estilo (PSR-12)
+        run: composer lint
+      - name: PHPUnit
+        run: composer test
