@@ -10,7 +10,7 @@ window.CV = {
     linkedin: 'https://www.linkedin.com/in/pauvalenzuelas',
     github: 'https://github.com/PaulinaValenzuelaS',
     correo: 'paulina.valenzuela.silva@gmail.com',
-    cv: 'docs/CV_Paulina_Valenzuela_Silva.pdf',
+    cv: 'docs/CV_Paulina_Valenzuela_Silva.pdf?v=2',
     // Al subir a GitHub, pon aquí la URL del repositorio (ej. https://github.com/usuario/portafolio).
     // Así "Código y detalle" abre el código en GitHub en vez del README local.
     repo: 'https://github.com/PaulinaValenzuelaS/PaulinaValenzuelaS.github.io',
