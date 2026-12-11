@@ -111,6 +111,15 @@ const GUIAS = {
       'Registra resultados hasta la final.',
       'Intenta un empate: no se permite.'],
   },
+  '13-lector-boletas/': {
+    problema: 'Digitar boletas y facturas a mano es lento, y los errores de RUT, montos o IVA se descubren tarde.',
+    pasos: ['El OCR lee el texto de la imagen en tu navegador.',
+      'Se extraen RUT, folio, fecha, productos, neto, IVA y total.',
+      'Se valida todo y puedes corregir antes de guardar y exportar a Excel.'],
+    probar: ['Lee la "Boleta ferretería": todo cuadra y se puede guardar.',
+      'Lee la "Boleta con un error": mira qué detecta y corrígelo.',
+      'Guarda varias y descarga el registro para Excel.'],
+  },
   '09-mlops-demanda-energia/': {
     problema: 'Un modelo de demanda eléctrica se entrena una vez y nadie nota cuando deja de acertar, por ejemplo durante una ola de calor.',
     pasos: ['Entrenamiento: prueba varios modelos con los últimos 28 días y publica el de menor error como @champion.',

@@ -42,7 +42,7 @@ jobs:
         run: python -m unittest -v
 
   javascript:
-    name: JavaScript (02, 03 y demos)
+    name: JavaScript (02, 03, 13 y demos)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +57,8 @@ jobs:
         run: node --test 02-api-tickets/tests/server.test.mjs
       - name: 03 Cotizador 3D
         run: node --test 03-cotizador-3d/tests/cotizador.test.mjs
+      - name: 13 Lector de boletas
+        run: node --test 13-lector-boletas/tests/boletas.test.mjs
 
   java:
     name: Java (05)

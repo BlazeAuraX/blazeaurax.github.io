@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lector de boletas · demo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="lector.js"></script>
+</head>
+<body>
+  <div class="demo-aviso">
+    <a href="../../index.html">← Portafolio</a>
+    <span>Demo: lee boletas y facturas con OCR en tu navegador. Las imágenes no se envían a ningún servidor y el registro se guarda solo en tu equipo.</span>
+    <a href="../README.md" data-codigo="13-lector-boletas/">Ver código</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>Lector de boletas</h1>
+      <p>Saca los datos de una boleta o factura desde una foto, revisa que cuadren y llévalos a Excel.</p>
+    </header>
+
+    <div class="layout">
+      <section class="tarjeta" aria-labelledby="t-imagen">
+        <h2 id="t-imagen"><span class="paso">1</span> Elige una imagen</h2>
+        <p class="pista">Prueba con un ejemplo o sube una foto tuya (bien iluminada y derecha).</p>
+        <div class="muestras" id="muestras">
+          <button type="button" data-muestra="boleta-ferreteria"><img src="muestras/boleta-ferreteria.png" alt=""><span>Boleta ferretería</span></button>
+          <button type="button" data-muestra="factura-oficina"><img src="muestras/factura-oficina.png" alt=""><span>Factura oficina</span></button>
+          <button type="button" data-muestra="boleta-cafeteria"><img src="muestras/boleta-cafeteria.png" alt=""><span>Boleta con un error</span></button>
+        </div>
+        <label class="subir" id="zona">
+          <input type="file" id="archivo" accept="image/*" capture="environment">
+          <strong>Subir o tomar una foto</strong>
+          <small>o arrastra una imagen aquí</small>
+        </label>
+        <div id="progreso" class="progreso" hidden>
+          <div class="barra"><span id="barra"></span></div>
+          <small id="etapa">Preparando…</small>
+        </div>
+        <figure id="vista" class="vista" hidden><img id="imagen" alt="Imagen que se está leyendo"></figure>
+        <details id="detalle-ocr" class="ocr" hidden>
+          <summary>Texto reconocido <span id="confianza"></span></summary>
+          <pre id="texto"></pre>
+        </details>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-datos">
+        <h2 id="t-datos"><span class="paso">2</span> Revisa los datos</h2>
+        <p id="sin-datos" class="vacio">Aquí aparecerán los datos que se lean de la imagen. Puedes corregir cualquier campo.</p>
+        <form id="formulario" hidden>
+          <div class="campos">
+            <label>Tipo<select name="tipo"><option value="boleta">Boleta</option><option value="factura">Factura</option></select></label>
+            <label class="ancho">Emisor<input name="emisor" maxlength="80"></label>
+            <label>RUT emisor<input name="rut" placeholder="76.543.210-3" maxlength="12"></label>
+            <label>Folio<input name="folio" inputmode="numeric" maxlength="10"></label>
+            <label>Fecha<input name="fecha" type="date"></label>
+          </div>
+          <table class="items">
+            <thead><tr><th>Cant.</th><th>Descripción</th><th class="num">Monto</th><th></th></tr></thead>
+            <tbody id="items"></tbody>
+          </table>
+          <button type="button" class="secundario chico" id="agregar-item">+ Agregar producto</button>
+          <div class="campos totales">
+            <label>Neto<input name="neto" inputmode="numeric"></label>
+            <label>IVA<input name="iva" inputmode="numeric"></label>
+            <label>Total<input name="total" inputmode="numeric"></label>
+          </div>
+          <ul id="validaciones" class="validaciones" aria-live="polite"></ul>
+          <div class="acciones">
+            <button type="submit" id="guardar">Guardar en el registro</button>
+            <span id="mensaje" role="status"></span>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="t-registro">
+      <div class="cabeza">
+        <h2 id="t-registro"><span class="paso">3</span> Registro</h2>
+        <div class="acciones">
+          <button type="button" class="secundario" id="exportar" disabled>Descargar para Excel (CSV)</button>
+          <button type="button" class="secundario" id="vaciar" disabled>Vaciar registro</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Tipo</th><th>Folio</th><th>Fecha</th><th>Emisor</th><th>RUT</th><th class="num">Neto</th><th class="num">IVA</th><th class="num">Total</th><th></th></tr></thead>
+          <tbody id="registro"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../../sitio/datos.js"></script>
+  <script src="../../sitio/aviso-demo.js"></script>
+</body>
+</html>

@@ -25,6 +25,7 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 | [Salud ocupacional](10-salud-ocupacional/) | PHP, Laravel, Vue, SQLite | Vigencia de exámenes por protocolo, habilitación de trabajadores y llave foránea compuesta. |
 | [Botiquín por lotes (FEFO)](11-medicamentos-fefo/) | PHP, Laravel, React, SQLite | Entregas por vencimiento en una transacción y trazabilidad por lote. |
 | [Torneos](12-torneos/) | PHP, Laravel, Angular, TypeScript, SQLite | Sorteo de llaves con siembra y byes, avance automático y correcciones controladas. |
+| [Lector de boletas (OCR)](13-lector-boletas/) | JavaScript, Tesseract.js | OCR en el navegador, extracción y validación de RUT, sumas e IVA, y exportación a Excel. |
 | [Cotizador de impresión 3D](03-cotizador-3d/) | JavaScript, HTML, CSS | Interfaz adaptable, cálculo de precio y exportación a CSV. |
 
 ## CV interactivo
@@ -48,6 +49,7 @@ Cada proyecto sigue la convención oficial de su lenguaje, documenta su código 
 | 12 Torneos | PSR-12 (PHP_CodeSniffer) · TypeScript estricto | PHPDoc · TSDoc | PHPUnit · 10 | 3FN, con cupos de llave derivados controlados |
 | 02 Mesa de ayuda | ESLint | JSDoc | node:test · 6 | 3FN |
 | 05 Tarifas | Convenciones de Java | Javadoc | JUnit 5 · 14 | No usa |
+| 13 Lector de boletas | ESLint | JSDoc | node:test · 11 | No usa (registro en el navegador) |
 | 03 Cotizador 3D | ESLint | JSDoc | node:test · 5 | No usa |
 
 Revisión de estilo desde la raíz: `ruff check .` para Python y `npx eslint .` para JavaScript, con la configuración de [`pyproject.toml`](pyproject.toml) y [`eslint.config.mjs`](eslint.config.mjs). [`.editorconfig`](.editorconfig) unifica la indentación y la codificación en todos los editores.
