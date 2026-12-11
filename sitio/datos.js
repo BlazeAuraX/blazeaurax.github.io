@@ -203,7 +203,7 @@ window.CV = {
   sectores: ['Banca', 'Minería', 'Salud ocupacional', 'Construcción', 'Inmobiliario', 'Educación', 'Turismo', 'Tecnología'],
   idiomas: [
     { idioma: 'Español', nivel: 'Nativo', valor: 6 },
-    { idioma: 'Inglés', nivel: 'B2', valor: 4 },
+    { idioma: 'Inglés', nivel: 'B1', valor: 3 },
     { idioma: 'Francés', nivel: 'A2', valor: 2 },
     { idioma: 'Creole', nivel: 'A2', valor: 2 },
   ],
