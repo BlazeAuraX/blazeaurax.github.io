@@ -1,0 +1,95 @@
+<main>
+  <header>
+    <div>
+      <h1>Torneos</h1>
+      <p>Inscripción, sorteo de llaves y resultados de torneos de eliminación directa.</p>
+    </div>
+    @if (esDemo) {
+      <button type="button" class="secundario" (click)="reiniciar()">Reiniciar datos</button>
+    }
+  </header>
+  @if (aviso('general'); as m) {
+    <p [class]="m.tipo" role="alert">⚠ {{ m.texto }}</p>
+  }
+
+  <div class="layout">
+    <aside>
+      <section class="tarjeta">
+        <h2>Torneos</h2>
+        <ul class="lista">
+          @for (t of torneos(); track t.id) {
+            <li>
+              <button type="button" class="torneo" [attr.aria-pressed]="t.id === detalle()?.id" (click)="abrir(t.id)">
+                <strong>{{ t.nombre }}</strong>
+                <small>{{ t.disciplina }} · {{ t.inscritos }}/{{ t.cupos }} inscritos</small>
+                <span class="badge" [class]="ESTADOS[t.estado].tono">{{ ESTADOS[t.estado].texto }}</span>
+                @if (t.campeon) {
+                  <small class="campeon">🏆 {{ t.campeon }}</small>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <form class="tarjeta" (ngSubmit)="crear()">
+        <h2>Nuevo torneo</h2>
+        <label>Nombre<input name="nombre" [(ngModel)]="nuevo.nombre" required minlength="3" maxlength="80" placeholder="Copa de fútbol 2026"></label>
+        <label>Disciplina<input name="disciplina" [(ngModel)]="nuevo.disciplina" required minlength="3" maxlength="40" placeholder="Fútbol"></label>
+        <label>Cupos<select name="cupos" [(ngModel)]="nuevo.cupos">
+          <option [ngValue]="4">4</option><option [ngValue]="8">8</option><option [ngValue]="16">16</option>
+        </select></label>
+        <button [disabled]="ocupado()">Crear torneo</button>
+        @if (aviso('crear'); as m) {
+          <p [class]="m.tipo" role="status">{{ m.texto }}</p>
+        }
+      </form>
+    </aside>
+
+    @if (detalle(); as t) {
+      <section class="tarjeta principal" aria-live="polite">
+        <div class="cabecera">
+          <div>
+            <h2>{{ t.nombre }}</h2>
+            <p class="sub">{{ t.disciplina }} · {{ t.inscritos }} de {{ t.cupos }} cupos</p>
+          </div>
+          <span class="badge" [class]="ESTADOS[t.estado].tono">{{ ESTADOS[t.estado].texto }}</span>
+        </div>
+
+        @if (t.campeon) {
+          <div class="podio">🏆 Campeón: <strong>{{ t.campeon }}</strong></div>
+        }
+
+        @if (t.estado === 'inscripcion') {
+          <h3>Participantes <small>en orden de inscripción (define la siembra)</small></h3>
+          <ol class="inscritos">
+            @for (p of t.participantes; track p.id) {
+              <li>{{ p.nombre }}</li>
+            } @empty {
+              <li class="vacio">Aún no hay inscritos.</li>
+            }
+          </ol>
+          <form class="fila" (ngSubmit)="inscribir()">
+            <label class="crece">Participante o equipo<input name="participante" [(ngModel)]="participante" required minlength="2" maxlength="60"
+              [disabled]="libres() === 0" placeholder="Nombre"></label>
+            <button [disabled]="ocupado() || libres() === 0">Inscribir</button>
+          </form>
+          <p class="pista">{{ libres() === 0 ? 'No quedan cupos.' : 'Quedan ' + libres() + ' cupos.' }}
+            Si los inscritos no son potencia de 2, los primeros inscritos pasan directo a la segunda ronda.</p>
+          @if (aviso('inscribir'); as m) {
+            <p [class]="m.tipo" [attr.role]="m.tipo === 'error' ? 'alert' : 'status'">{{ m.tipo === 'error' ? '⚠ ' : '' }}{{ m.texto }}</p>
+          }
+          <button type="button" class="iniciar" [disabled]="ocupado() || t.inscritos < 2" (click)="iniciar()">Cerrar inscripción y sortear llaves</button>
+        } @else {
+          <h3>Llaves</h3>
+          <app-llaves [rondas]="t.rondas" [ocupado]="ocupado()" (resultado)="guardarResultado($event)" />
+        }
+        @if (aviso('llaves'); as m) {
+          <p [class]="m.tipo" [attr.role]="m.tipo === 'error' ? 'alert' : 'status'">{{ m.tipo === 'error' ? '⚠ ' : '' }}{{ m.texto }}</p>
+        }
+      </section>
+    } @else {
+      <section class="tarjeta principal vacia"><p>Elige un torneo o crea uno nuevo.</p></section>
+    }
+  </div>
+</main>

@@ -1,0 +1,17 @@
+{
+  "nota": "Datos ficticios. Los vencimientos se expresan en días desde hoy para que la demo siempre tenga lotes vigentes, por vencer y vencidos.",
+  "medicamentos": [
+    { "codigo": "PARA-500", "nombre": "Paracetamol 500 mg", "presentacion": "Comprimido", "stock_minimo": 100,
+      "lotes": [ { "numero": "PA2411", "vence_en_dias": -12, "cantidad": 24 }, { "numero": "PA2502", "vence_en_dias": 40, "cantidad": 60 }, { "numero": "PA2508", "vence_en_dias": 300, "cantidad": 200 } ] },
+    { "codigo": "IBU-400", "nombre": "Ibuprofeno 400 mg", "presentacion": "Comprimido", "stock_minimo": 80,
+      "lotes": [ { "numero": "IB2503", "vence_en_dias": 25, "cantidad": 30 }, { "numero": "IB2507", "vence_en_dias": 210, "cantidad": 40 } ] },
+    { "codigo": "LORA-10", "nombre": "Loratadina 10 mg", "presentacion": "Comprimido", "stock_minimo": 30,
+      "lotes": [ { "numero": "LO2506", "vence_en_dias": 420, "cantidad": 90 } ] },
+    { "codigo": "SUERO-20", "nombre": "Suero fisiológico 0,9 %", "presentacion": "Ampolla 20 ml", "stock_minimo": 50,
+      "lotes": [ { "numero": "SF2410", "vence_en_dias": -40, "cantidad": 15 }, { "numero": "SF2504", "vence_en_dias": 150, "cantidad": 35 } ] },
+    { "codigo": "OME-20", "nombre": "Omeprazol 20 mg", "presentacion": "Cápsula", "stock_minimo": 40,
+      "lotes": [ { "numero": "OM2505", "vence_en_dias": 55, "cantidad": 28 }, { "numero": "OM2509", "vence_en_dias": 380, "cantidad": 56 } ] },
+    { "codigo": "DICLO-GEL", "nombre": "Diclofenaco gel 1 %", "presentacion": "Pomo 50 g", "stock_minimo": 10,
+      "lotes": [ { "numero": "DG2503", "vence_en_dias": 260, "cantidad": 18 } ] }
+  ]
+}

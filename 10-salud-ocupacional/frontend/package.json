@@ -1,0 +1,17 @@
+{
+  "name": "salud-ocupacional-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "vite build --mode demo && node -e \"require('fs').renameSync('../demo/demo.html', '../demo/index.html')\""
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.0",
+    "vite": "^6.0.0"
+  }
+}

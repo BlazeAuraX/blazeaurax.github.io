@@ -4,7 +4,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['**/node_modules/**', '**/demo/assets/**', '**/vendor/**', '**/dist/**', '08-bi-ventas/dashboard/datos.js'] },
+  { ignores: ['**/node_modules/**', '**/demo/assets/**', '**/vendor/**', '**/dist/**', '08-bi-ventas/dashboard/datos.js', '12-torneos/frontend/**', '12-torneos/demo/**'] },
   js.configs.recommended,
   {
     // Código que corre en el navegador.

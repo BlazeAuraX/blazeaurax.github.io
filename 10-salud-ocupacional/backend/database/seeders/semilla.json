@@ -1,0 +1,273 @@
+{
+  "nota": "Datos ficticios. Las fechas se expresan en días antes de hoy para que la demo siempre tenga exámenes vigentes, por vencer y vencidos.",
+  "empresas": [
+    {
+      "rut": "76.123.456-0",
+      "nombre": "Minera Cordillera SpA"
+    },
+    {
+      "rut": "77.234.567-4",
+      "nombre": "Transportes Atacama Ltda."
+    },
+    {
+      "rut": "78.345.678-8",
+      "nombre": "Montajes Eléctricos Norte SpA"
+    }
+  ],
+  "protocolos": [
+    {
+      "codigo": "RUIDO",
+      "nombre": "Ruido (PREXOR)",
+      "vigencia_meses": 12
+    },
+    {
+      "codigo": "SILICE",
+      "nombre": "Sílice (PLANESI)",
+      "vigencia_meses": 12
+    },
+    {
+      "codigo": "ALTURA-FIS",
+      "nombre": "Trabajo en altura física",
+      "vigencia_meses": 12
+    },
+    {
+      "codigo": "ALTURA-GEO",
+      "nombre": "Altura geográfica (más de 3.000 m)",
+      "vigencia_meses": 12
+    },
+    {
+      "codigo": "CONDUCCION",
+      "nombre": "Conducción de vehículos",
+      "vigencia_meses": 24
+    }
+  ],
+  "trabajadores": [
+    {
+      "rut": "15.234.871-1",
+      "nombre": "Carolina Rojas Muñoz",
+      "cargo": "Operadora de pala",
+      "empresa": 0,
+      "exposiciones": [
+        "RUIDO",
+        "SILICE",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "RUIDO",
+          "dias_atras": 120,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "SILICE",
+          "dias_atras": 120,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 120,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "16.458.203-5",
+      "nombre": "Jorge Araya Pérez",
+      "cargo": "Perforista",
+      "empresa": 0,
+      "exposiciones": [
+        "RUIDO",
+        "SILICE",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "RUIDO",
+          "dias_atras": 350,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "SILICE",
+          "dias_atras": 200,
+          "resultado": "apto_con_observaciones"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 200,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "13.987.654-7",
+      "nombre": "Luis Castillo Vega",
+      "cargo": "Mecánico de mantención",
+      "empresa": 0,
+      "exposiciones": [
+        "RUIDO",
+        "SILICE",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "RUIDO",
+          "dias_atras": 400,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "SILICE",
+          "dias_atras": 90,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 90,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "17.321.456-1",
+      "nombre": "Daniela Fuentes Soto",
+      "cargo": "Geóloga",
+      "empresa": 0,
+      "exposiciones": [
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 30,
+          "resultado": "no_apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 420,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "18.765.432-7",
+      "nombre": "Matías Herrera Lagos",
+      "cargo": "Conductor de camión",
+      "empresa": 1,
+      "exposiciones": [
+        "CONDUCCION",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "CONDUCCION",
+          "dias_atras": 300,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 340,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "14.567.890-0",
+      "nombre": "Patricia Morales Díaz",
+      "cargo": "Conductora de bus",
+      "empresa": 1,
+      "exposiciones": [
+        "CONDUCCION",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "CONDUCCION",
+          "dias_atras": 760,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "19.234.567-7",
+      "nombre": "Felipe Torres Rivas",
+      "cargo": "Conductor de camión",
+      "empresa": 1,
+      "exposiciones": [
+        "CONDUCCION",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "CONDUCCION",
+          "dias_atras": 60,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 60,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "16.789.012-1",
+      "nombre": "Andrea Silva Contreras",
+      "cargo": "Electricista",
+      "empresa": 2,
+      "exposiciones": [
+        "ALTURA-FIS",
+        "ALTURA-GEO",
+        "RUIDO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "ALTURA-FIS",
+          "dias_atras": 100,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 100,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "RUIDO",
+          "dias_atras": 100,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "15.890.123-4",
+      "nombre": "Rodrigo Pizarro Núñez",
+      "cargo": "Montajista",
+      "empresa": 2,
+      "exposiciones": [
+        "ALTURA-FIS",
+        "ALTURA-GEO"
+      ],
+      "examenes": [
+        {
+          "protocolo": "ALTURA-FIS",
+          "dias_atras": 355,
+          "resultado": "apto"
+        },
+        {
+          "protocolo": "ALTURA-GEO",
+          "dias_atras": 150,
+          "resultado": "apto"
+        }
+      ]
+    },
+    {
+      "rut": "20.123.456-5",
+      "nombre": "Camila Vargas Bravo",
+      "cargo": "Ayudante eléctrica",
+      "empresa": 2,
+      "exposiciones": [
+        "ALTURA-FIS",
+        "ALTURA-GEO"
+      ],
+      "examenes": []
+    }
+  ]
+}

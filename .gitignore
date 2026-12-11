@@ -17,5 +17,7 @@ obj/
 /05-tarifas-java/target/
 /06-presupuesto-dotnet/tests/**/bin/
 /06-presupuesto-dotnet/tests/**/obj/
-/07-inventario-laravel-vue/backend/.phpunit.cache/
+**/backend/.phpunit.cache/
+.angular/
 /09-mlops-demanda-energia/data/*.csv
+.phpunit.result.cache

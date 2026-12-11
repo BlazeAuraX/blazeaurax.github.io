@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- Estándar de estilo PSR-12. Revisar con:  composer lint -->
+<ruleset name="Medicamentos">
+  <description>Convenciones PSR-12 para el backend de medicamentos.</description>
+  <file>app</file>
+  <file>routes</file>
+  <file>bootstrap/app.php</file>
+  <file>database</file>
+  <file>tests</file>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <rule ref="PSR12"/>
+  <!-- Las migraciones anónimas y las rutas son archivos sin clase con nombre. -->
+  <rule ref="PSR1.Files.SideEffects">
+    <exclude-pattern>routes/*</exclude-pattern>
+  </rule>
+  <!-- Los nombres de prueba en snake_case son la convención de Laravel. -->
+  <rule ref="PSR1.Methods.CamelCapsMethodName">
+    <exclude-pattern>tests/*</exclude-pattern>
+  </rule>
+</ruleset>

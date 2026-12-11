@@ -1,0 +1,17 @@
+{
+  "name": "portafolio/medicamentos",
+  "type": "project",
+  "require": { "php": "^8.2", "laravel/framework": "^12.0" },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5",
+    "squizlabs/php_codesniffer": "^3.11",
+    "mockery/mockery": "^1.6"
+  },
+  "autoload": { "psr-4": { "App\\": "app/", "Database\\Seeders\\": "database/seeders/" } },
+  "autoload-dev": { "psr-4": { "Tests\\": "tests/" } },
+  "scripts": {
+    "post-autoload-dump": ["@php artisan package:discover --ansi"],
+    "test": "phpunit",
+    "lint": "phpcs"
+  }
+}

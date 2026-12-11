@@ -22,6 +22,9 @@ Proyectos que muestran el ciclo completo del dato: validar y cruzar archivos, mo
 | [API de mesa de ayuda](02-api-tickets/) | Node.js, REST, SQLite | Endpoints, validación de entradas, transiciones de estado y métricas. |
 | [Tarifas de despacho](05-tarifas-java/) | Java, BigDecimal | Proceso por lote, reglas de tarifas y reporte de rechazos. |
 | [Inventario de taller](07-inventario-laravel-vue/) | PHP, Laravel, Vue, SQLite | Migraciones, movimientos con transacciones e interfaz reactiva. |
+| [Salud ocupacional](10-salud-ocupacional/) | PHP, Laravel, Vue, SQLite | Vigencia de exámenes por protocolo, habilitación de trabajadores y llave foránea compuesta. |
+| [Botiquín por lotes (FEFO)](11-medicamentos-fefo/) | PHP, Laravel, React, SQLite | Entregas por vencimiento en una transacción y trazabilidad por lote. |
+| [Torneos](12-torneos/) | PHP, Laravel, Angular, TypeScript, SQLite | Sorteo de llaves con siembra y byes, avance automático y correcciones controladas. |
 | [Cotizador de impresión 3D](03-cotizador-3d/) | JavaScript, HTML, CSS | Interfaz adaptable, cálculo de precio y exportación a CSV. |
 
 ## CV interactivo
@@ -40,6 +43,9 @@ Cada proyecto sigue la convención oficial de su lenguaje, documenta su código 
 | 04 SLA | PEP 8 (ruff) · ESLint | Docstrings · JSDoc | unittest + TestClient · 6 | 3FN, con un plazo guardado a propósito |
 | 06 Presupuesto | Convenciones de C# | Comentarios XML `///` | xUnit · 13 | No usa |
 | 07 Inventario | PSR-12 (PHP_CodeSniffer) · ESLint | PHPDoc · JSDoc | PHPUnit · 7 | 3FN, con un stock derivado controlado |
+| 10 Salud ocupacional | PSR-12 (PHP_CodeSniffer) · ESLint | PHPDoc | PHPUnit · 13 | 3FN, con llave foránea compuesta |
+| 11 Botiquín FEFO | PSR-12 (PHP_CodeSniffer) · ESLint | PHPDoc · JSDoc | PHPUnit · 8 | 3FN, con un saldo por lote derivado controlado |
+| 12 Torneos | PSR-12 (PHP_CodeSniffer) · TypeScript estricto | PHPDoc · TSDoc | PHPUnit · 10 | 3FN, con cupos de llave derivados controlados |
 | 02 Mesa de ayuda | ESLint | JSDoc | node:test · 6 | 3FN |
 | 05 Tarifas | Convenciones de Java | Javadoc | JUnit 5 · 14 | No usa |
 | 03 Cotizador 3D | ESLint | JSDoc | node:test · 5 | No usa |

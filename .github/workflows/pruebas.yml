@@ -88,11 +88,15 @@ jobs:
         run: dotnet test tests/Presupuesto.Tests
 
   php:
-    name: PHP / Laravel (07)
+    name: PHP / Laravel (${{ matrix.proyecto }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        proyecto: [07-inventario-laravel-vue, 10-salud-ocupacional, 11-medicamentos-fefo, 12-torneos]
     defaults:
       run:
-        working-directory: 07-inventario-laravel-vue/backend
+        working-directory: ${{ matrix.proyecto }}/backend
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -106,3 +110,19 @@ jobs:
         run: composer lint
       - name: PHPUnit
         run: composer test
+
+  angular:
+    name: Angular (12, compilación estricta)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 12-torneos/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Compilar (TypeScript y plantillas en modo estricto)
+        run: npx ng build --configuration demo --output-path ../dist-ci
