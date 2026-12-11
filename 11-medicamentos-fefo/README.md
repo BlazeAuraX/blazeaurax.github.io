@@ -71,6 +71,7 @@ erDiagram
         DATE vence
         INTEGER recibido
         INTEGER disponible "derivado, ver nota"
+        TIMESTAMP recibido_en
     }
     dispensaciones {
         INTEGER id PK
@@ -99,7 +100,8 @@ erDiagram
   - la entrega completa (cabecera, detalle por lote y descuentos) ocurre en **una transacción**;
   - cada descuento es condicionado (`WHERE disponible >= cantidad`), así dos entregas simultáneas no dejan un lote en negativo;
   - las pruebas verifican que un rechazo (409) no deja cambios.
-- El estado del lote (vigente, por vencer, vencido, agotado o dado de baja) y las alertas se calculan; no se guardan. Los lotes sin unidades se listan al final, y las bajas aparecen en el historial junto a las entregas.
+- Cada lote se recibe una sola vez, así que la **entrada** es el propio lote (`recibido` y `recibido_en`). El historial une entradas, salidas (entregas) y bajas, y se puede filtrar por tipo.
+- El estado del lote (vigente, por vencer, vencido, agotado o dado de baja) y las alertas se calculan; no se guardan. Los lotes sin unidades se listan al final.
 
 ## Pruebas y estilo
 

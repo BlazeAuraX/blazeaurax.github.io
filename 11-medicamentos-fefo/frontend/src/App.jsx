@@ -17,6 +17,11 @@ const manana = () => {
   const d = new Date(); d.setDate(d.getDate() + 1);
   return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 };
+const TIPOS = {
+  entrada: { texto: 'Entrada', plural: 'Entradas', tono: 'bueno' },
+  salida: { texto: 'Salida', plural: 'Salidas', tono: 'salida' },
+  baja: { texto: 'Baja', plural: 'Bajas', tono: 'malo' },
+};
 const esDemo = typeof window.reiniciarDemo === 'function';
 
 /**
@@ -62,6 +67,7 @@ export default function App() {
   const [lote, setLote] = useState({ numero: '', vence: '', cantidad: 1 });
   const [mensajes, setMensajes] = useState({});
   const [ocupado, setOcupado] = useState(false);
+  const [tiposVisibles, setTiposVisibles] = useState(['entrada', 'salida', 'baja']);
 
   const cargarLista = useCallback(async () => setMedicamentos(await api('/medicamentos')), []);
   const cargarDetalle = useCallback(async (id) => setDetalle(await api('/medicamentos/' + id)), []);
@@ -139,13 +145,17 @@ export default function App() {
         {mensajes[zona].tipo === 'error' ? '⚠ ' : ''}{mensajes[zona].texto}</p>
     : null;
 
-  /** Entregas y bajas en una sola lista, de la más reciente a la más antigua. */
-  const historial = useMemo(() => !detalle ? [] : [
-    ...detalle.dispensaciones.map(d => ({ clave: 'd' + d.id, creado_en: d.creado_en, motivo: d.motivo, cantidad: d.cantidad,
-      detalle: d.lotes.map(l => `${l.numero} (${l.cantidad})`).join(', ') })),
-    ...(detalle.bajas ?? []).map(b => ({ clave: 'b' + b.id, creado_en: b.creado_en, baja: true, cantidad: b.cantidad,
-      detalle: 'lote ' + b.numero })),
-  ].sort((x, y) => y.creado_en.localeCompare(x.creado_en) || y.clave.localeCompare(x.clave)).slice(0, 10), [detalle]);
+  /** Entradas (lotes recibidos), salidas (entregas) y bajas en una sola lista, de la más reciente a la más antigua. */
+  const movimientos = useMemo(() => !detalle ? [] : [
+    ...detalle.lotes.filter(l => l.recibido_en).map(l => ({ clave: 'e' + l.id, tipo: 'entrada', creado_en: l.recibido_en,
+      texto: 'Lote recibido', cantidad: l.recibido, detalle: `lote ${l.numero} · vence ${fecha(l.vence)}` })),
+    ...detalle.dispensaciones.map(d => ({ clave: 's' + d.id, tipo: 'salida', creado_en: d.creado_en, texto: d.motivo,
+      cantidad: d.cantidad, detalle: d.lotes.map(l => `${l.numero} (${l.cantidad})`).join(', ') })),
+    ...(detalle.bajas ?? []).map(b => ({ clave: 'b' + b.id, tipo: 'baja', creado_en: b.creado_en,
+      texto: 'Lote vencido eliminado', cantidad: b.cantidad, detalle: 'lote ' + b.numero })),
+  ].sort((x, y) => y.creado_en.localeCompare(x.creado_en) || y.clave.localeCompare(x.clave)), [detalle]);
+  const historial = movimientos.filter(m => tiposVisibles.includes(m.tipo)).slice(0, 15);
+  const alternarTipo = (tipo) => setTiposVisibles(v => v.includes(tipo) ? v.filter(t => t !== tipo) : [...v, tipo]);
 
   return (
     <main>
@@ -261,17 +271,27 @@ export default function App() {
               </form>
             </div>
 
-            <h3>Historial <small>entregas y bajas, de la más reciente a la más antigua</small></h3>
+            <div className="cabeza-historial">
+              <h3>Historial <small>de lo más reciente a lo más antiguo</small></h3>
+              <div className="filtro-tipos" role="group" aria-label="Mostrar en el historial">
+                {Object.entries(TIPOS).map(([tipo, t]) => (
+                  <button key={tipo} type="button" className={'chip ' + t.tono} aria-pressed={tiposVisibles.includes(tipo)}
+                    onClick={() => alternarTipo(tipo)}>
+                    {tiposVisibles.includes(tipo) ? '✓ ' : ''}{t.plural} ({movimientos.filter(m => m.tipo === tipo).length})
+                  </button>
+                ))}
+              </div>
+            </div>
             {historial.length ? (
               <ul className="historial">
                 {historial.map(m => (
-                  <li key={m.clave} className={m.baja ? 'baja' : ''}>
-                    <span>{m.baja ? <><span className="badge malo">Baja</span> Lote vencido eliminado</> : m.motivo}</span>
-                    <span>{m.cantidad} un. · {m.detalle}</span>
+                  <li key={m.clave}>
+                    <span><span className={'badge ' + TIPOS[m.tipo].tono}>{TIPOS[m.tipo].texto}</span> {m.texto}</span>
+                    <span className="num">{m.tipo === 'entrada' ? '+' : '−'}{m.cantidad} un. · {m.detalle}</span>
                     <small>{new Date(m.creado_en.replace(' ', 'T') + 'Z').toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })}</small></li>
                 ))}
               </ul>
-            ) : <p className="vacio">Aún no hay entregas ni bajas de este medicamento.</p>}
+            ) : <p className="vacio">{tiposVisibles.length ? 'No hay movimientos de ese tipo.' : 'Elige al menos un tipo de movimiento.'}</p>}
           </section>
         ) : (
           <section className="tarjeta ficha vacia"><p>Elige un medicamento para ver sus lotes, entregar o recibir stock.</p></section>

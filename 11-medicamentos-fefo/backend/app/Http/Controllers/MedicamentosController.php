@@ -50,7 +50,7 @@ class MedicamentosController
         $lotes = DB::table('lotes')->where('medicamento_id', $id)
             ->orderByRaw('disponible = 0')->orderBy('vence')->orderBy('id')->get();
         $entregas = DB::table('dispensaciones')->where('medicamento_id', $id)
-            ->orderByDesc('id')->limit(10)->get();
+            ->orderByDesc('id')->limit(20)->get();
         $detalle = DB::table('dispensacion_lote')
             ->join('lotes', 'lotes.id', '=', 'dispensacion_lote.lote_id')
             ->whereIn('dispensacion_id', $entregas->pluck('id'))
@@ -58,7 +58,7 @@ class MedicamentosController
             ->groupBy('dispensacion_id');
         $bajas = DB::table('bajas')->join('lotes', 'lotes.id', '=', 'bajas.lote_id')
             ->where('lotes.medicamento_id', $id)
-            ->orderByDesc('bajas.id')->limit(10)
+            ->orderByDesc('bajas.id')->limit(20)
             ->get(['bajas.id', 'bajas.lote_id', 'lotes.numero', 'bajas.cantidad', 'bajas.creado_en']);
         $conBaja = $bajas->pluck('lote_id')->flip();
 
@@ -107,6 +107,7 @@ class MedicamentosController
                 'numero' => $campos['numero'],
                 'vence' => $campos['vence'],
                 'recibido' => $campos['cantidad'],
+                'recibido_en' => now(),
                 'disponible' => $campos['cantidad'],
             ]);
         } catch (UniqueConstraintViolationException $error) {

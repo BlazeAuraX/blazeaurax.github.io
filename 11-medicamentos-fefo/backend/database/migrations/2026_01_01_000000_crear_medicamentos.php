@@ -12,6 +12,7 @@ return new class extends Migration
     // - Una dispensación puede salir de varios lotes: dispensacion_lote guarda cuánto salió
     //   de cada uno, así se puede rastrear un lote hasta la atención en que se entregó.
     // - bajas registra las unidades vencidas que se eliminan.
+    // - Cada lote se recibe una sola vez: la entrada es el propio lote (recibido y recibido_en).
     //
     // Excepción justificada: lotes.disponible es un dato derivado (recibido menos lo
     // dispensado y dado de baja). Se guarda para descontarlo con un decremento condicionado
@@ -33,6 +34,7 @@ return new class extends Migration
             $table->date('vence');
             $table->unsignedInteger('recibido');
             $table->unsignedInteger('disponible');
+            $table->timestamp('recibido_en')->useCurrent();
             $table->unique(['medicamento_id', 'numero']);
             $table->index(['medicamento_id', 'vence']);
         });

@@ -76,7 +76,9 @@ class MedicamentosTest extends TestCase
         ])
             ->assertCreated()
             ->assertJsonPath('numero', 'NUEVO-1')
-            ->assertJsonPath('disponible', 40);
+            ->assertJsonPath('disponible', 40)
+            // La entrada queda registrada con su fecha de recepción.
+            ->assertJsonPath('recibido_en', '2026-06-15 10:00:00');
         $this->postJson('/api/medicamentos/1/lotes', [
             'numero' => 'NUEVO-1', 'vence' => '2027-12-31', 'cantidad' => 5,
         ])

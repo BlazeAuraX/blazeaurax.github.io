@@ -3,7 +3,7 @@
 // en localStorage.
 import semilla from '../../backend/database/seeders/semilla.json';
 
-const CLAVE = 'demo-medicamentos-v1';
+const CLAVE = 'demo-medicamentos-v2';
 const DIAS_AVISO = 60;
 
 const iso = (fecha) => [fecha.getFullYear(), String(fecha.getMonth() + 1).padStart(2, '0'),
@@ -18,7 +18,8 @@ function crearBase() {
     const id = i + 1;
     base.medicamentos.push({ id, codigo: m.codigo, nombre: m.nombre, presentacion: m.presentacion, stock_minimo: m.stock_minimo });
     m.lotes.forEach(l => base.lotes.push({ id: base.lotes.length + 1, medicamento_id: id, numero: l.numero,
-      vence: enDias(l.vence_en_dias), recibido: l.cantidad, disponible: l.cantidad }));
+      vence: enDias(l.vence_en_dias), recibido: l.cantidad, disponible: l.cantidad,
+      recibido_en: enDias(-30) + ' 12:00:00' }));
   });
   return base;
 }
@@ -84,13 +85,13 @@ function atender(metodo, ruta, cuerpo) {
     if (!medicamento) return json({ message: 'Medicamento no encontrado.' }, 404);
 
     if (metodo === 'GET' && !med[2]) {
-      const entregas = bd.dispensaciones.filter(d => d.medicamento_id === id).sort((a, b) => b.id - a.id).slice(0, 10);
+      const entregas = bd.dispensaciones.filter(d => d.medicamento_id === id).sort((a, b) => b.id - a.id).slice(0, 20);
       return json({
         ...resumen(medicamento, lotesDe(id)),
         lotes: lotesDe(id).sort((a, b) => (a.disponible === 0) - (b.disponible === 0) || ordenarLotes(a, b))
           .map(l => ({ ...l, estado: l.disponible > 0 ? estadoLote(l.vence)
             : bd.bajas.some(b => b.lote_id === l.id) ? 'dado_de_baja' : 'agotado' })),
-        bajas: bd.bajas.filter(b => lotesDe(id).some(l => l.id === b.lote_id)).sort((a, b) => b.id - a.id).slice(0, 10)
+        bajas: bd.bajas.filter(b => lotesDe(id).some(l => l.id === b.lote_id)).sort((a, b) => b.id - a.id).slice(0, 20)
           .map(b => ({ ...b, numero: bd.lotes.find(l => l.id === b.lote_id).numero })),
         dispensaciones: entregas.map(e => ({ ...e, lotes: bd.detalle.filter(x => x.dispensacion_id === e.id)
           .map(x => ({ numero: bd.lotes.find(l => l.id === x.lote_id).numero, cantidad: x.cantidad })) })),
@@ -113,7 +114,7 @@ function atender(metodo, ruta, cuerpo) {
         return invalido({ numero: ['Ese número de lote ya existe para este medicamento.'] });
       }
       const lote = { id: siguiente(bd.lotes), medicamento_id: id, numero, vence: cuerpo.vence,
-        recibido: cuerpo.cantidad, disponible: cuerpo.cantidad };
+        recibido: cuerpo.cantidad, disponible: cuerpo.cantidad, recibido_en: ahora() };
       bd.lotes.push(lote);
       guardar(bd);
       return json(lote, 201);

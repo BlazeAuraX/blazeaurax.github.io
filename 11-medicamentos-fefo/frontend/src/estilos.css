@@ -61,8 +61,13 @@ tr.agotado td { color: var(--texto-2); }
 .plan.aviso { color: var(--malo); }
 .historial li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; font-size: .88rem; padding: 6px 0; border-bottom: 1px solid var(--borde); }
 .historial small { color: var(--texto-2); }
-.historial li.baja > span:first-child { color: var(--malo); font-weight: 600; }
-.historial .badge { margin-right: 4px; }
+.historial .badge { margin-right: 6px; }
+.salida { color: var(--acento); background: #e6ecfb; }
+.cabeza-historial { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.cabeza-historial h3 { margin: 0; }
+.filtro-tipos { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: .8rem; padding: 4px 10px; border-radius: 999px; border: 1px solid transparent; }
+.chip[aria-pressed=false] { background: #fff; color: var(--texto-2); border-color: var(--borde); }
 .error { color: var(--malo); background: var(--malo-f); border: 1px solid #f5c2bd; border-radius: 8px; padding: 8px 12px; font-weight: 600; margin: 8px 0; }
 .exito { color: var(--bueno); font-weight: 600; margin: 8px 0; }
 .vacio { color: var(--texto-2); }

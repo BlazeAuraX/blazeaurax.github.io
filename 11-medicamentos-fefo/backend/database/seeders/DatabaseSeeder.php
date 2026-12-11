@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
                         'vence' => $hoy->addDays($lote['vence_en_dias'])->toDateString(),
                         'recibido' => $lote['cantidad'],
                         'disponible' => $lote['cantidad'],
+                        // Stock inicial: recibido hace un mes.
+                        'recibido_en' => $hoy->subMonth()->setTime(9, 0),
                     ]);
                 }
             }
