@@ -1,98 +1,301 @@
-<!doctype html>
-<html lang="es-CL">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paulina Valenzuela · Analista de Datos y Desarrolladora Full Stack</title>
-  <meta name="description" content="CV interactivo y portafolio de Paulina Valenzuela: análisis de datos, Power BI, Python, SQL y desarrollo web.">
-  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, Slack). -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://paulinavalenzuelas.github.io/">
-  <meta property="og:title" content="Paulina Valenzuela · Analista de Datos y Desarrolladora Full Stack">
-  <meta property="og:description" content="CV interactivo y proyectos con demo en el navegador: Power BI, Python, SQL, MLOps, Laravel, Vue, React y Angular.">
-  <meta property="og:image" content="https://paulinavalenzuelas.github.io/docs/vista-previa.png?v=3">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tarjeta con el nombre de Paulina Valenzuela, su rol y sus principales tecnologías">
-  <meta property="og:locale" content="es_CL">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="sitio/estilos.css?v=20261211k">
-  <script src="sitio/datos.js?v=20261211k" defer></script>
-  <script src="sitio/app.js?v=20261211k" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iGGAdPopupBlock - Block iOSGods Ads, Logins and Popups on iOS</title>
+<meta name="description" content="iGGAdPopupBlock is a sideloadable dylib tweak that bypasses and blocks iOSGods and iGameGod ads, login prompts, and popups on jailed or jailbroken iOS devices running iOS 27 on arm64.">
+<meta name="keywords" content="adblock, adblock-tools, adblocker, deb, dylib, dylib-injection, hack, igamegod, igg, igg-games, iggames, ios, ios-app, iphone, iphone-game, mod, iosgods, popup blocker, sideload">
+<meta name="author" content="BlazeAuraX">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/BlazeAuraX/iGGAdPopupBlock">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iGGAdPopupBlock - Block iOSGods Ads, Logins and Popups on iOS">
+<meta property="og:description" content="Sideloadable dylib tweak that bypasses and blocks iOSGods and iGameGod ads, login prompts, and popups on jailed or jailbroken iOS devices running iOS 27 on arm64.">
+<meta property="og:url" content="https://github.com/BlazeAuraX/iGGAdPopupBlock">
+<meta property="og:site_name" content="iGGAdPopupBlock">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iGGAdPopupBlock - Block iOSGods Ads, Logins and Popups on iOS">
+<meta name="twitter:description" content="Sideloadable dylib tweak that bypasses and blocks iOSGods and iGameGod ads, login prompts, and popups on jailed or jailbroken iOS devices running iOS 27 on arm64.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iGGAdPopupBlock",
+  "operatingSystem": "iOS 27, arm64",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Sideloadable dylib tweak that bypasses and blocks iOSGods and iGameGod ads, login prompts, and popups on jailed or jailbroken iOS devices.",
+  "url": "https://github.com/BlazeAuraX/iGGAdPopupBlock",
+  "author": {
+    "@type": "Organization",
+    "name": "BlazeAuraX"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f3f5f9;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 22px 72px;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.25;
+    color: #0f172a;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: #0f172a;
+    margin: 46px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1.1rem;
+    color: #312e81;
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  a { color: #6d28d9; }
+  .lead {
+    font-size: 1.1rem;
+    color: #374151;
+    margin-bottom: 26px;
+  }
+  .hero-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f59e0b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 17px 34px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.32);
+    letter-spacing: 0.01em;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(124, 58, 237, 0.42);
+  }
+  .button-wrap { margin: 8px 0 30px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .card h3 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+  .download-box {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.1);
+    padding: 28px 26px;
+    text-align: center;
+    margin: 24px 0 10px;
+  }
+  .download-box p { margin-bottom: 18px; font-size: 1.02rem; }
+  .steps {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    padding: 22px 24px 22px 24px;
+  }
+  .steps ol { margin-bottom: 0; }
+  .note-line {
+    display: block;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  code {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.92em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .faq-item {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .faq-item h3 { margin: 0 0 8px; font-size: 1.03rem; color: #0f172a; }
+  .faq-item p { margin: 0; }
+  @media (max-width: 600px) {
+    .page { padding: 32px 16px 56px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.22rem; margin-top: 36px; }
+    body { font-size: 16px; }
+    .hero-button { display: block; text-align: center; padding: 16px 20px; }
+    .download-box, .card, .steps, .faq-item { padding: 18px 16px; }
+  }
+</style>
 </head>
 <body>
-  <main class="raiz">
-    <header class="heroe">
-      <div class="avatar" aria-hidden="true">PV</div>
-      <div>
-        <h1 id="nombre"></h1>
-        <p class="cargo" id="cargo"></p>
-        <p class="sub" id="ubicacion"></p>
-        <p class="resumen" id="resumen"></p>
-        <nav class="acciones" aria-label="Contacto">
-          <a class="boton principal" id="enlace-cv" download>Descargar CV (PDF)</a>
-          <a class="boton" id="enlace-linkedin" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="boton" id="enlace-github" target="_blank" rel="noopener">GitHub</a>
-          <a class="boton" id="enlace-correo">Correo</a>
-          <a class="boton" href="#proyectos">Ver proyectos</a>
-        </nav>
-      </div>
-    </header>
+<main class="page">
 
-    <section class="kpis" id="kpis" aria-label="Resumen en cifras"></section>
+  <h1>🛡️ iGGAdPopupBlock - Block iOSGods Ads and Popups</h1>
 
-    <div class="filtro-flotante" id="filtro-flotante" aria-hidden="true"></div>
-    <section class="tarjeta filtro" id="panel-filtro" aria-labelledby="titulo-filtro">
-      <div class="tarjeta-cab">
-        <div>
-          <h2 id="titulo-filtro">Explora por habilidad</h2>
-          <p class="sub" id="estado-filtro">Elige una habilidad para ver dónde la he usado.</p>
-        </div>
-        <button type="button" class="limpiar" id="limpiar" hidden>Quitar filtro</button>
-      </div>
-      <div id="chips"></div>
-    </section>
+  <p class="lead">iGGAdPopupBlock is a small add-on for iPhone and iPad that removes the ads, login screens, and popup windows you normally see inside iOSGods and iGameGod. It works on both normal (jailed) devices and jailbroken devices, on iOS 27 with arm64 hardware. You install it once, and your games and tools open straight to the content you wanted.</p>
 
-    <section class="tarjeta" aria-labelledby="titulo-trayectoria">
-      <h2 id="titulo-trayectoria">Trayectoria</h2>
-      <p class="sub">Haz clic en un cargo para ver el detalle.</p>
-      <div class="linea" id="linea"></div>
-      <article class="detalle" id="detalle" aria-live="polite"></article>
-    </section>
+  <div class="button-wrap">
+    <a class="hero-button" href="https://github.com/BlazeAuraX/iGGAdPopupBlock">Visit this link to download the application</a>
+  </div>
 
-    <section aria-labelledby="titulo-cifras">
-      <h2 id="titulo-cifras" class="titulo-seccion">Resultados</h2>
-      <div class="cifras" id="cifras"></div>
-    </section>
+  <h2>🚀 What This App Does For You</h2>
+  <p>Many people use iOSGods and iGameGod to get more out of the games they already play. The problem is the extra clutter that comes with it: banner ads, full-screen ads, "please sign in" prompts, and popups that appear right when you are about to start playing. Every one of those interruptions costs you time and breaks your focus.</p>
+  <p>iGGAdPopupBlock sits quietly in the background and stops those interruptions before they appear. You do not need to configure anything, toggle switches, or know how code works. Once the file is in place, the blocking happens automatically every time the app runs.</p>
+  <p>Because it is a dylib file, it does not replace iOSGods or iGameGod. It simply rides alongside them and cleans up the parts you do not want. That means you keep all the features you actually installed them for, and you lose the noise.</p>
 
-    <section aria-labelledby="titulo-proyectos" id="proyectos">
-      <h2 id="titulo-proyectos" class="titulo-seccion">Proyectos de este portafolio</h2>
-      <p class="intro-proyectos">Cada proyecto parte de un problema típico de negocio y muestra cómo lo resolvería, con datos ficticios. Todos tienen una demo que puedes probar en el navegador. Gira cada tarjeta para ver qué problema resuelve.</p>
-      <p class="resultado-filtro" id="resultado-filtro" role="status" hidden></p>
-      <div class="proyectos" id="lista-proyectos"></div>
-    </section>
+  <h2>✨ Key Features</h2>
 
-    <div class="fila">
-      <section class="tarjeta" aria-labelledby="titulo-formacion">
-        <h2 id="titulo-formacion">Formación continua</h2>
-        <p class="sub">Horas por diplomado o bootcamp</p>
-        <div id="formacion"></div>
-        <p class="sub" id="universidad"></p>
-      </section>
-      <section class="tarjeta" aria-labelledby="titulo-mas">
-        <h2 id="titulo-mas">Idiomas</h2>
-        <div id="idiomas"></div>
-        <h2 class="separado">Sectores</h2>
-        <ul class="etiquetas" id="sectores"></ul>
-        <h2 class="separado">Certificaciones</h2>
-        <ul class="etiquetas" id="certificaciones"></ul>
-      </section>
-    </div>
+  <div class="card">
+    <h3>Ad blocking that just works</h3>
+    <p>Stops the ad banners and full-screen ads that normally load inside iOSGods and iGameGod. No more waiting for a five-second countdown before you can tap a button.</p>
+  </div>
 
-    <footer class="pie">
-      <p>Página hecha a mano con HTML, CSS y JavaScript, sin librerías. Los proyectos usan datos ficticios.</p>
-    </footer>
-  </main>
-  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <div class="card">
+    <h3>Popup removal</h3>
+    <p>Removes the small popup windows that appear over the app, including update notices and promotional panels that block your view of the screen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Login prompt bypass</h3>
+    <p>Skips the sign-in screens that ask you to create an account or log in before you can reach the main screen. You go straight to where you wanted to be.</p>
+  </div>
+
+  <div class="card">
+    <h3>Works on jailed and jailbroken devices</h3>
+    <p>Whether your iPhone is untouched or already jailbroken, the dylib is designed to be sideloaded and injected without needing a full jailbreak setup.</p>
+  </div>
+
+  <div class="card">
+    <h3>Built for iOS 27 and arm64</h3>
+    <p>Made for current iPhones and iPads. The file is small, loads fast, and does not slow down your games.</p>
+  </div>
+
+  <div class="card">
+    <h3>Set it once, forget it</h3>
+    <p>There is no daily maintenance, no account to manage, and no settings to fine-tune. Install it and it keeps doing its job.</p>
+  </div>
+
+  <h2>💻 What You Need Before You Start</h2>
+  <p>Before you download, take a minute to check that your setup matches the list below. This saves you from a frustrating install.</p>
+  <ul>
+    <li>An iPhone or iPad running <strong>iOS 27</strong></li>
+    <li>A device with an <strong>arm64</strong> processor (this covers all modern iPhones and iPads)</li>
+    <li>A Windows computer, which is what this guide is written for</li>
+    <li>A working USB cable so your iPhone or iPad can connect to that computer</li>
+    <li>The iOSGods or iGameGod app already installed on your device</li>
+    <li>A sideloading tool on your Windows computer that can inject dylib files into an app</li>
+    <li>About 10 to 15 minutes of free time</li>
+  </ul>
+  <p>You do not need to know how to program. You do not need to type commands into a black window. You only need to follow the steps in order.</p>
+
+  <h2>📥 Download and Setup</h2>
+  <p>The download is hosted on GitHub, which is where the project lives and where updates are posted. Everything you need is on that page.</p>
+
+  <div class="download-box">
+    <p><span class="note-line">Visit this link to download the application.</span></p>
+    <a class="hero-button" href="https://github.com/BlazeAuraX/iGGAdPopupBlock">Visit this link to download the application</a>
+  </div>
+
+  <p>When the page opens, look for the download area and grab the latest version of the file. Save it somewhere easy to find on your Windows computer, such as your Desktop or your Downloads folder. Do not rename the file after you save it.</p>
+
+  <h2>🧭 How to Get It Running, Step by Step</h2>
+
+  <div class="steps">
+    <ol>
+      <li><strong>Open the download page.</strong> Click the download link above to reach the iGGAdPopupBlock project page.</li>
+      <li><strong>Download the file.</strong> Save the tweak file to your Windows computer. Keep track of the exact folder you saved it in.</li>
+      <li><strong>Connect your iPhone or iPad.</strong> Plug your device into the computer with a USB cable and unlock the screen. If your device asks whether to trust this computer, tap Trust and enter your passcode.</li>
+      <li><strong>Open your sideloading tool.</strong> Start the program you normally use to install apps onto your iPhone or iPad from Windows.</li>
+      <li><strong>Load your app.</strong> Select the iOSGods or iGameGod app that you already have, so the tool knows which app the tweak should attach to.</li>
+      <li><strong>Add the dylib.</strong> Use the tool's option to add or inject a dylib file, then browse to the file you downloaded in step 2 and select it.</li>
+      <li><strong>Start the install.</strong> Press the install or start button in the tool and let it run to completion. Do not unplug the cable while it is working.</li>
+      <li><strong>Trust the app on your device.</strong> If your iPhone or iPad shows a message about an untrusted developer, open Settings, go to General, then VPN and Device Management, and trust the profile listed there.</li>
+      <li><strong>Open your app and check.</strong> Launch iOSGods or iGameGod. The ads, login screens, and popups should no longer appear.</li>
+    </ol>
+  </div>
+
+  <h2>🔧 If Something Does Not Look Right</h2>
+  <p>Most install problems come from one of a few simple causes. Work through these quick checks before anything else.</p>
+
+  <div class="card">
+    <h3>The ads are still showing</h3>
+    <p>Close the app completely by swiping it away from the app switcher, then open it again. If the ads still appear, run the injection step again and make sure the tool confirms the dylib was added.</p>
+  </div>
+
+  <div class="card">
+    <h3>The app will not open at all</h3>
+    <p>Remove the app from your device, then repeat the install steps from the beginning. A half-finished install is the most common reason an app refuses to launch.</p>
+  </div>
+
+  <div class="card">
+    <h3>Your computer does not see the device</h3>
+    <p>Try a different USB cable and a different USB port. Cables that only charge, without carrying data, will not work. Unlock your iPhone or iPad screen and tap Trust again if the prompt reappears.</p>
+  </div>
+
+  <div class="card">
+    <h3>The file will not load in your tool</h3>
+    <p>Check that the download finished completely and that the file was not moved or renamed. Download it again from the link above and save it fresh.</p>
+  </div>
+
+  <h2>❓ Common Questions</h2>
+
+  <div class="faq-item">
+    <h3>Do I need to jailbreak my iPhone?</h3>
+    <p>No. The tweak is built to work on jailed devices through sideloading and dylib injection, and it also works on devices that are already jailbroken.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Will this delete my iOSGods or iGameGod app?</h3>
+    <p>No. You are adding an extra file to the app you already have. Your existing app stays in place.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does it work on older iPhones?</h3>
+    <p>The build targets iOS 27 on arm64 hardware. Older devices and older versions of iOS are outside the intended range for this release.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Do I have to set it up again after a restart?</h3>
+    <p>No. Once the file is installed inside the app, it stays with the app. You only repeat the steps if you remove and reinstall the app itself.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How do I update to a newer version?</h3>
+    <p>Return to the download link, grab the newest file, and repeat the injection steps with the new file in place of the old one.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Where do I get help if I am stuck?</h3>
+    <p>Open the project page using the download link and look at the issues area, where problems and answers are collected for other users.</p>
+  </div>
+
+</main>
 </body>
 </html>
