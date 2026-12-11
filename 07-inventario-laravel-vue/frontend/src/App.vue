@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const productos = ref([]);
 const seleccionado = ref(null);
@@ -8,10 +8,17 @@ const sku = ref('');
 const nombre = ref('');
 const tipo = ref('entrada');
 const cantidad = ref(1);
+// Cada error se muestra junto al formulario que lo produjo.
 const error = ref('');
+const errorMovimiento = ref('');
 const ocupado = ref(false);
 const producto = computed(() => productos.value.find(item => item.id === seleccionado.value));
 const unidades = computed(() => productos.value.reduce((total, item) => total + Number(item.stock), 0));
+// En una salida no se puede retirar más de lo que hay; la API lo valida igual (409).
+const esSalida = computed(() => tipo.value === 'salida');
+const maximo = computed(() => esSalida.value ? Number(producto.value?.stock ?? 0) : 10000);
+const excede = computed(() => esSalida.value && Number(cantidad.value) > maximo.value);
+const sinStock = computed(() => esSalida.value && maximo.value === 0);
 const fecha = new Intl.DateTimeFormat('es-CL', { dateStyle: 'short', timeStyle: 'short' });
 
 /**
@@ -38,13 +45,18 @@ async function api(ruta = '', datos) {
   return resultado;
 }
 
-/** Ejecuta una acción evitando dobles envíos y muestra su error si falla. */
-async function ejecutar(accion) {
+/**
+ * Ejecuta una acción evitando dobles envíos y muestra su error si falla.
+ * @param {() => Promise<void>} accion
+ * @param {import('vue').Ref<string>} [destino] Dónde mostrar el error.
+ */
+async function ejecutar(accion, destino = error) {
   if (ocupado.value) return;
   ocupado.value = true;
   error.value = '';
+  errorMovimiento.value = '';
   try { await accion(); }
-  catch (problema) { error.value = problema.message; }
+  catch (problema) { destino.value = problema.message; }
   finally { ocupado.value = false; }
 }
 
@@ -68,14 +80,18 @@ function crear() {
 
 /** Registra una entrada o salida; la API rechaza salidas mayores al stock (409). */
 function registrar() {
+  if (excede.value || sinStock.value) return;
   ejecutar(async () => {
     const id = seleccionado.value;
     const actualizado = await api('/' + id + '/movimientos', { tipo: tipo.value, cantidad: cantidad.value });
     productos.value = productos.value.map(item => item.id === id ? actualizado : item);
     cantidad.value = 1;
     await consultarHistorial(id);
-  });
+  }, errorMovimiento);
 }
+
+// Al cambiar de producto o de tipo de movimiento, el aviso anterior ya no aplica.
+watch([seleccionado, tipo], () => { errorMovimiento.value = ''; });
 
 onMounted(() => ejecutar(async () => { productos.value = await api(); }));
 </script>
@@ -88,7 +104,7 @@ onMounted(() => ejecutar(async () => { productos.value = await api(); }));
       <label>Nombre<input v-model.trim="nombre" required minlength="2" maxlength="80" placeholder="Filamento PLA negro"></label>
       <button :disabled="ocupado">Agregar producto</button>
     </form>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert">⚠ {{ error }}</p>
     <div class="layout">
       <section class="tarjeta">
         <h2>Productos</h2>
@@ -107,9 +123,16 @@ onMounted(() => ejecutar(async () => { productos.value = await api(); }));
         <h2>{{ producto.nombre }}</h2>
         <form class="fila" @submit.prevent="registrar">
           <label>Movimiento<select v-model="tipo"><option value="entrada">Entrada</option><option value="salida">Salida</option></select></label>
-          <label>Cantidad<input v-model.number="cantidad" type="number" min="1" max="10000" step="1" required></label>
-          <button :disabled="ocupado">Registrar</button>
+          <label>Cantidad<input v-model.number="cantidad" type="number" min="1" :max="maximo" step="1" required
+            :aria-invalid="excede" aria-describedby="ayuda-cantidad"></label>
+          <button :disabled="ocupado || excede || sinStock">Registrar</button>
         </form>
+        <p id="ayuda-cantidad" class="ayuda" :class="{ aviso: excede || sinStock }">
+          <template v-if="sinStock">⚠ No hay stock disponible para registrar una salida.</template>
+          <template v-else-if="excede">⚠ Solo hay {{ maximo }} un. disponibles. Ingresa una cantidad menor.</template>
+          <template v-else-if="esSalida">Disponible: {{ maximo }} un.</template>
+        </p>
+        <p v-if="errorMovimiento" role="alert">⚠ {{ errorMovimiento }}</p>
         <h3>Historial</h3>
         <p v-if="!historial.length">Sin movimientos en esta vista.</p>
         <ul v-else>
@@ -146,6 +169,9 @@ button:disabled { opacity: .55; cursor: default; }
 ul { list-style: none; padding: 0; margin-bottom: 0; }
 li + li { margin-top: 8px; }
 small { display: block; color: #4a594a; }
-[role=alert] { color: #a22539; }
+[role=alert] { color: #8a1c2e; background: #fbe9eb; border: 1px solid #efb8c1; border-radius: 8px; padding: 8px 12px; font-weight: 600; margin: 12px 0; }
+.ayuda { min-height: 1.5em; margin: 6px 0 0; font-size: .9rem; color: #4a594a; }
+.ayuda.aviso { color: #8a1c2e; font-weight: 600; }
+input[aria-invalid=true] { border-color: #b3261e; outline-color: #b3261e; }
 @media (max-width: 720px) { main { margin-top: 20px; } .layout { grid-template-columns: 1fr; } }
 </style>
