@@ -214,8 +214,20 @@ export default function App() {
 
         {detalle ? (
           <section className="tarjeta ficha" aria-live="polite">
-            <h2>{detalle.nombre}</h2>
-            <p className="sub">{detalle.presentacion} · mínimo {detalle.stock_minimo} unidades · próximo vencimiento {fecha(detalle.proximo_vencimiento)}</p>
+            <div className="cabeza-ficha">
+              <div>
+                <h2>{detalle.nombre}</h2>
+                <p className="sub">{detalle.presentacion} · mínimo {detalle.stock_minimo} unidades · próximo vencimiento {fecha(detalle.proximo_vencimiento)}</p>
+              </div>
+              <div className={'total' + (detalle.stock_vigente < detalle.stock_minimo ? ' bajo' : '')} aria-label="Unidades disponibles">
+                <small>Disponible para entregar</small>
+                <strong>{detalle.stock_vigente} <span>un.</span></strong>
+                <small>
+                  {detalle.unidades_por_vencer > 0 && <>{detalle.unidades_por_vencer} por vencer · </>}
+                  {detalle.unidades_vencidas > 0 ? <>{detalle.unidades_vencidas} vencidas sin dar de baja</> : <>mínimo {detalle.stock_minimo}</>}
+                </small>
+              </div>
+            </div>
 
             <h3>Lotes <small>en orden de salida (FEFO); los agotados van al final</small></h3>
             <table>
