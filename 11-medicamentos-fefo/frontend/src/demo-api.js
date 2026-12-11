@@ -87,7 +87,8 @@ function atender(metodo, ruta, cuerpo) {
       const entregas = bd.dispensaciones.filter(d => d.medicamento_id === id).sort((a, b) => b.id - a.id).slice(0, 10);
       return json({
         ...resumen(medicamento, lotesDe(id)),
-        lotes: lotesDe(id).sort(ordenarLotes).map(l => ({ ...l, estado: estadoLote(l.vence) })),
+        lotes: lotesDe(id).sort((a, b) => (a.disponible === 0) - (b.disponible === 0) || ordenarLotes(a, b))
+          .map(l => ({ ...l, estado: l.disponible === 0 ? 'agotado' : estadoLote(l.vence) })),
         dispensaciones: entregas.map(e => ({ ...e, lotes: bd.detalle.filter(x => x.dispensacion_id === e.id)
           .map(x => ({ numero: bd.lotes.find(l => l.id === x.lote_id).numero, cantidad: x.cantidad })) })),
       });

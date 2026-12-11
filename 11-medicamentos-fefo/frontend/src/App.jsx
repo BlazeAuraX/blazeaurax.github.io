@@ -9,6 +9,7 @@ const ESTADO_LOTE = {
   vigente: { texto: 'Vigente', tono: 'bueno' },
   por_vencer: { texto: 'Por vencer', tono: 'alerta' },
   vencido: { texto: 'Vencido', tono: 'malo' },
+  agotado: { texto: 'Agotado', tono: 'neutro' },
 };
 const fecha = (texto) => (texto ? new Date(texto.slice(0, 10) + 'T00:00:00').toLocaleDateString('es-CL') : '—');
 const manana = () => {
@@ -197,7 +198,7 @@ export default function App() {
             <h2>{detalle.nombre}</h2>
             <p className="sub">{detalle.presentacion} · mínimo {detalle.stock_minimo} unidades · próximo vencimiento {fecha(detalle.proximo_vencimiento)}</p>
 
-            <h3>Lotes <small>en orden de salida (FEFO)</small></h3>
+            <h3>Lotes <small>en orden de salida (FEFO); los agotados van al final</small></h3>
             <table>
               <thead><tr><th>Lote</th><th>Vence</th><th>Estado</th><th className="num">Disponible</th><th /></tr></thead>
               <tbody>

@@ -43,6 +43,7 @@ button.peligro { background: var(--malo); padding: 4px 10px; font-size: .8rem; }
 .minimo { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--texto-2); }
 .alertas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.neutro { color: #4b5563; background: #eceff1; }
 .bueno { color: var(--bueno); background: var(--bueno-f); } .alerta { color: var(--alerta); background: var(--alerta-f); }
 .malo { color: var(--malo); background: var(--malo-f); }
 .ficha .sub { margin: 2px 0 0; color: var(--texto-2); font-size: .9rem; }

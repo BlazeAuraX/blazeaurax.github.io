@@ -46,7 +46,9 @@ class MedicamentosController
         $medicamento = DB::table('medicamentos')->find($id);
         abort_if($medicamento === null, 404, 'Medicamento no encontrado.');
         $hoy = CarbonImmutable::today();
-        $lotes = DB::table('lotes')->where('medicamento_id', $id)->orderBy('vence')->orderBy('id')->get();
+        // Orden de salida (FEFO); los lotes agotados quedan al final.
+        $lotes = DB::table('lotes')->where('medicamento_id', $id)
+            ->orderByRaw('disponible = 0')->orderBy('vence')->orderBy('id')->get();
         $entregas = DB::table('dispensaciones')->where('medicamento_id', $id)
             ->orderByDesc('id')->limit(10)->get();
         $detalle = DB::table('dispensacion_lote')
@@ -56,7 +58,9 @@ class MedicamentosController
             ->groupBy('dispensacion_id');
 
         return response()->json($this->resumen($medicamento, $lotes->where('disponible', '>', 0)->all()) + [
-            'lotes' => $lotes->map(fn ($l) => (array) $l + ['estado' => $this->estadoLote($l->vence, $hoy)])->values(),
+            'lotes' => $lotes->map(fn ($l) => (array) $l + [
+                'estado' => $l->disponible == 0 ? 'agotado' : $this->estadoLote($l->vence, $hoy),
+            ])->values(),
             'dispensaciones' => $entregas->map(fn ($e) => (array) $e + [
                 'lotes' => $detalle->get($e->id, collect())
                     ->map(fn ($d) => ['numero' => $d->numero, 'cantidad' => $d->cantidad])
@@ -231,7 +235,7 @@ class MedicamentosController
     }
 
     /**
-     * Estado de un lote según su fecha de vencimiento.
+     * Estado de un lote según su fecha de vencimiento (un lote sin unidades se informa como "agotado").
      *
      * @return string vencido, por_vencer o vigente.
      */

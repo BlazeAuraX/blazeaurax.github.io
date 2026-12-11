@@ -99,7 +99,7 @@ class MedicamentosTest extends TestCase
         $this->getJson('/api/medicamentos')->assertJsonPath('0.alertas', ['por_vencer']);
     }
 
-    public function test_detalle_con_lotes_ordenados_y_trazabilidad_de_entregas(): void
+    public function test_detalle_con_lotes_ordenados_agotados_al_final_y_trazabilidad(): void
     {
         $this->postJson('/api/medicamentos/1/dispensaciones', [
             'cantidad' => 22, 'motivo' => 'Atención 1044',
@@ -109,8 +109,11 @@ class MedicamentosTest extends TestCase
             ->assertOk()
             ->assertJsonPath('lotes.0.numero', 'VENCIDO')
             ->assertJsonPath('lotes.0.estado', 'vencido')
-            ->assertJsonPath('lotes.1.estado', 'por_vencer')
-            ->assertJsonPath('lotes.2.estado', 'vigente')
+            // PRONTO quedó sin unidades: pasa al final como agotado.
+            ->assertJsonPath('lotes.1.numero', 'TARDE')
+            ->assertJsonPath('lotes.1.estado', 'vigente')
+            ->assertJsonPath('lotes.2.numero', 'PRONTO')
+            ->assertJsonPath('lotes.2.estado', 'agotado')
             ->assertJsonPath('dispensaciones.0.motivo', 'Atención 1044')
             ->assertJsonPath('dispensaciones.0.lotes.1.numero', 'TARDE');
         $this->getJson('/api/medicamentos/9')->assertNotFound();
